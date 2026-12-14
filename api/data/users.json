@@ -1,0 +1,8 @@
+[
+  {
+    "id": "53df508c-3417-42eb-94e4-bdb2b3bd3c40",
+    "email": "client@test.fr",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$16c1Mz+xHcAYGhqElXWpfg$C4erBw4ted6PDdKnJBOZ3yI+vz6ryeRnOiRehfnGWXA",
+    "role": "CLIENT"
+  }
+]

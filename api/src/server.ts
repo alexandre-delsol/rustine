@@ -1,15 +1,27 @@
 
 import Fastify from "fastify"
+import { JsonUserRepository } from "./repositories/json-user.repository.js"
+import { UserService } from "./services/user.service.js"
+import { UserController } from "./controllers/user.controller.js"
+import { userRoutes } from "./routes/user.routes.js"
 
 const app = Fastify({
     logger: true,
 })
+
+const userRepository = new JsonUserRepository()
+const userService = new UserService(userRepository)
+const userController = new UserController(userService)
 
 app.get("/health", async () => {
     return {
         status: "ok",
         application: "Rustine API",
     }
+})
+
+app.register(async (instance) => {
+    await userRoutes(instance, userController)
 })
 
 const start = async (): Promise<void> => {
