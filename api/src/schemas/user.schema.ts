@@ -26,3 +26,12 @@ export const registerSchema = z.object({
 })
 
 export type RegisterInput = z.infer<typeof registerSchema>
+
+export const userSchema = z.object({
+    id: z.uuid(),
+    email: z.email(),
+    passwordHash: z.string().min(1),
+    role: z.enum(["CLIENT", "MECHANIC", "MANAGER"]),
+})
+
+export const usersSchema = z.array(userSchema)
