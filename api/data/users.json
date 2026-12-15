@@ -4,5 +4,29 @@
     "email": "client@test.fr",
     "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$16c1Mz+xHcAYGhqElXWpfg$C4erBw4ted6PDdKnJBOZ3yI+vz6ryeRnOiRehfnGWXA",
     "role": "CLIENT"
+  },
+  {
+    "id": "3ed9e25b-0478-4c2f-a73b-4a220452198f",
+    "email": "manager@rustine.fr",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$qmyNrCNuEDPmcQ2LnhbDhg$j3OLtw+kjEueO2WANN7wtFIGMo9Wp3oK/ScVu4MPQwo",
+    "role": "MANAGER"
+  },
+  {
+    "id": "90576354-ccdd-41d7-a02c-7e887c736a20",
+    "email": "mechanic1@rustine.fr",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$vlzOmsv2hQXo2XyvuwcxJg$9684X/SgNnZC/vPGHvc8AvdVjHoHiAs5HbnIp0b+Gh8",
+    "role": "MECHANIC"
+  },
+  {
+    "id": "0dc2bd30-0430-4c80-80bc-244ad5e61414",
+    "email": "mechanic2@rustine.fr",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$54f7zw7hZntr12YNa1c5Zg$0tX+m8TXE2ExOAZUIdehheRfEBCZ8aC9mvD2gtz+Iq8",
+    "role": "MECHANIC"
+  },
+  {
+    "id": "c5883e77-a3ad-4a0c-a155-0ead487d44ef",
+    "email": "mechanic3@rustine.fr",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$kbKheH4muFYsmmLiehndsw$f464neE83s92gt5v3Pz9nFM2C9xYMufzQA4z0E4E3Ec",
+    "role": "MECHANIC"
   }
 ]

@@ -1,9 +1,9 @@
-
 import Fastify from "fastify"
 import { JsonUserRepository } from "./repositories/json-user.repository.js"
 import { UserService } from "./services/user.service.js"
 import { UserController } from "./controllers/user.controller.js"
 import { userRoutes } from "./routes/user.routes.js"
+import { InitialUserService } from "./services/initial-user.service.js"
 
 const app = Fastify({
     logger: true,
@@ -11,6 +11,7 @@ const app = Fastify({
 
 const userRepository = new JsonUserRepository()
 const userService = new UserService(userRepository)
+const initialUserService = new InitialUserService(userService)
 const userController = new UserController(userService)
 
 app.get("/health", async () => {
@@ -26,6 +27,8 @@ app.register(async (instance) => {
 
 const start = async (): Promise<void> => {
     try {
+        await initialUserService.initialize()
+
         await app.listen({
             port: 3000,
             host: "127.0.0.1",
