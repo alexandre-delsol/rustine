@@ -18,6 +18,9 @@ import { protectedRoutes } from "./routes/protected.routes.js"
 import { JsonServiceRepository } from "./repositories/json-service.repository.js"
 import { ServiceService } from "./services/service.service.js"
 import { InitialServiceService } from "./services/initial-service.service.js"
+
+import { ServiceController } from "./controllers/service.controller.js"
+import { serviceRoutes } from "./routes/service.routes.js"
 const app = Fastify({
     logger: true,
 })
@@ -37,6 +40,8 @@ const serviceRepository = new JsonServiceRepository()
 const serviceService = new ServiceService(serviceRepository)
 const initialServiceService = new InitialServiceService(serviceService)
 
+const serviceController = new ServiceController(serviceService)
+
 app.register(cors, {
     origin: "http://localhost:5173"
 })
@@ -46,6 +51,10 @@ app.get("/health", async () => {
         status: "ok",
         application: "Rustine API",
     }
+})
+
+app.register(async (instance) => {
+    await serviceRoutes(instance, serviceController)
 })
 
 app.register(async (instance) => {

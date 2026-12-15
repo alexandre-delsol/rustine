@@ -7,7 +7,9 @@ export class ServiceService {
     constructor(private readonly serviceRepository: ServiceRepository) { }
 
     async findAll(): Promise<Service[]> {
-        return this.serviceRepository.findAll()
+        const services = await this.serviceRepository.findAll()
+
+        return services.filter((service) => service.isActive)
     }
 
     async findById(id: string): Promise<Service | null> {

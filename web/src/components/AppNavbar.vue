@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import { useRouter } from "vue-router"
 import { useAuthStore } from "../stores/auth.store"
@@ -7,7 +6,8 @@ import {
     UserPlus,
     LogOut,
     UserRound,
-    LayoutDashboard
+    LayoutDashboard,
+    Wrench
 } from "lucide-vue-next"
 
 const authStore = useAuthStore()
@@ -30,6 +30,19 @@ async function handleLogout(): Promise<void> {
             >
                 Rustine<span class="text-[#C46B42]">.</span>
             </RouterLink>
+
+            <!-- Navigation for all users -->
+            <div class="flex items-center gap-2 sm:gap-4">
+                <RouterLink
+                    to="/services"
+                    aria-label="Nos prestations"
+                    title="Nos prestations"
+                    class="flex items-center justify-center gap-2 rounded-full border border-[#244C38] px-3 py-2.5 text-sm font-semibold text-[#244C38] transition hover:bg-[#244C38] hover:text-[#F7F3E9] sm:px-5"
+                >
+                    <Wrench :size="18" />
+                    <span class="hidden sm:inline">Nos prestations</span>
+                </RouterLink>
+            </div>
 
             <!-- Navigation for unauthenticated users -->
             <div
