@@ -1,0 +1,48 @@
+
+export type AppointmentStatus =
+    | "PENDING"
+    | "CONFIRMED"
+    | "CANCELLED"
+    | "COMPLETED"
+
+export interface AppointmentProps {
+    id: string
+    clientId: string
+    serviceId: string
+    mechanicId: string | null
+    startAt: string
+    endAt: string
+    status: AppointmentStatus
+    createdAt: string
+}
+
+export class Appointment {
+    id: string
+    clientId: string
+    serviceId: string
+    mechanicId: string | null
+    startAt: string
+    endAt: string
+    status: AppointmentStatus
+    createdAt: string
+
+    constructor({
+        id,
+        clientId,
+        serviceId,
+        mechanicId,
+        startAt,
+        endAt,
+        status,
+        createdAt
+    }: AppointmentProps) {
+        this.id = id
+        this.clientId = clientId
+        this.serviceId = serviceId
+        this.mechanicId = mechanicId
+        this.startAt = startAt
+        this.endAt = endAt
+        this.status = status
+        this.createdAt = createdAt
+    }
+}
