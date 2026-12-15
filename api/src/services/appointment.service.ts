@@ -29,7 +29,7 @@ export class AppointmentService {
         )
 
         if (existingAppointment) {
-            throw new Error("Appointment already exists")
+            throw new Error("Ce rendez-vous existe déjà.")
         }
 
         const services = await this.serviceService.findAll()
@@ -38,13 +38,13 @@ export class AppointmentService {
         )
 
         if (!service) {
-            throw new Error("Service not found")
+            throw new Error("Prestation introuvable.")
         }
 
         const start = new Date(appointmentData.startAt).getTime()
 
         if (!Number.isFinite(start)) {
-            throw new Error("Invalid appointment period")
+            throw new Error("La période du rendez-vous est invalide.")
         }
 
         const end = start + service.duration * 60 * 1000
@@ -65,7 +65,7 @@ export class AppointmentService {
         )
 
         if (duplicateAppointment) {
-            throw new Error("You already have an appointment during this period")
+            throw new Error("Vous avez déjà un rendez-vous sur ce créneau.")
         }
 
         const overlappingAppointments = appointments.filter(
@@ -80,7 +80,7 @@ export class AppointmentService {
         )
 
         if (overlappingAppointments.length >= 3) {
-            throw new Error("No available workstation")
+            throw new Error("Aucun poste de réparation n'est disponible sur ce créneau.")
         }
 
         let mechanicId = appointmentData.mechanicId
@@ -99,17 +99,23 @@ export class AppointmentService {
             })
 
             if (!availableMechanic) {
-                throw new Error("No available mechanic")
+                throw new Error("Aucun mécanicien n'est disponible sur ce créneau.")
             }
 
             mechanicId = availableMechanic.id
         } else {
+            const mechanic = await this.userService.findById(mechanicId)
+
+            if (!mechanic || mechanic.role !== "MECHANIC") {
+                throw new Error("Le mécanicien sélectionné est invalide.")
+            }
+
             const mechanicConflict = overlappingAppointments.some(
                 (appointment) => appointment.mechanicId === mechanicId
             )
 
             if (mechanicConflict) {
-                throw new Error("Mechanic is already assigned")
+                throw new Error("Ce mécanicien a déjà un rendez-vous sur ce créneau.")
             }
         }
 

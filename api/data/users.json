@@ -112,5 +112,29 @@
     "email": "maxime@rustine.fr",
     "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$u9dGJmO+WYQU4QQG7CToNQ$dAZxb6foVrbdu8aTGVCRDQHmkxv7N/QxuaG1UdXAIQY",
     "role": "CLIENT"
+  },
+  {
+    "id": "99394c85-ea5e-4a3d-bb8e-2507b7965c02",
+    "email": "client1@rustine.fr",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$E3Di2DtQdcDLNjjTQRqJNg$35a6dbTw0bW1XBzhoTDLm3XyhZ7WdxqL/apxbbGYK+E",
+    "role": "CLIENT"
+  },
+  {
+    "id": "aa4de0ad-28ee-4fc6-b8bc-0ca00cbe8aac",
+    "email": "client2@rustine.fr",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$TO3WzvbeX92PQTAnRxx2hA$qo0KcYq7a+xK+y2amXn+x/nq+OisuH/36pBWZ/A5/c0",
+    "role": "CLIENT"
+  },
+  {
+    "id": "f208cad1-6a22-43ab-9eb7-9be1b607eba7",
+    "email": "client3@rustine.fr",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$BSKJxrENdbUiZ43NupOcjw$+6pHs2ieiMypZo1u8sYkdrmcwsQWbzqEc3WbuIFqb4w",
+    "role": "CLIENT"
+  },
+  {
+    "id": "e5288db2-41a5-489b-9a0f-ad82c2733cb3",
+    "email": "client4@rustine.fr",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$P2Wb+9NdrtKloZ0ttjMtaQ$2k6iXNh+nGwW2jQiGud925PbAbxaEFnu26DIjVsK5pY",
+    "role": "CLIENT"
   }
 ]
