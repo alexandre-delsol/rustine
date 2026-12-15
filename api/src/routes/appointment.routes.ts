@@ -2,6 +2,7 @@
 import type { FastifyInstance } from "fastify"
 import type { AppointmentController } from "../controllers/appointment.controller.js"
 import { authenticate } from "../middlewares/auth.middleware.js"
+import { authorizeRoles } from "../middlewares/role.middleware.js"
 
 interface CreateAppointmentBody {
     serviceId: string
@@ -29,5 +30,16 @@ export async function appointmentRoutes(
             }
         },
         controller.create.bind(controller)
+    )
+
+    app.get(
+        "/appointments",
+        {
+            preHandler: [
+                authenticate,
+                authorizeRoles("MANAGER")
+            ]
+        },
+        controller.findAll.bind(controller)
     )
 }

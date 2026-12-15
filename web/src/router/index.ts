@@ -10,6 +10,7 @@ import ServiceCatalogView from "../views/ServiceCatalogView.vue"
 import AddPartView from "../views/AddPartView.vue"
 import PartsStockView from "../views/PartsStockView.vue"
 import EditPartView from "../views/EditPartView.vue"
+import ManagerAppointmentsView from "../views/ManagerAppointmentsView.vue"
 const routes = [
   {
     path: "/",
@@ -75,6 +76,15 @@ const routes = [
       requiresAuth: true,
       roles: ["MANAGER"]
     }
+  },
+  {
+    path: "/manager/appointments",
+    name: "manager-appointments",
+    component: ManagerAppointmentsView,
+    meta: {
+      requiresAuth: true,
+      role: "MANAGER"
+    }
   }
 
 ]
@@ -91,7 +101,17 @@ router.beforeEach((to) => {
     return { name: "login" }
   }
 
-  if (to.meta.role && authStore.user?.role !== to.meta.role) {
+  const requiredRole = to.meta.role as string | undefined
+  const requiredRoles = to.meta.roles as string[] | undefined
+
+  if (requiredRole && authStore.user?.role !== requiredRole) {
+    return { name: "home" }
+  }
+
+  if (
+    requiredRoles &&
+    !requiredRoles.includes(authStore.user?.role ?? "")
+  ) {
     return { name: "home" }
   }
 })

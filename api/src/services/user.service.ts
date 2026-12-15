@@ -1,4 +1,3 @@
-
 import { randomUUID } from "node:crypto"
 import { User } from "../domain/user.js"
 import type { UserRole } from "../domain/user.js"
@@ -31,5 +30,9 @@ export class UserService {
 
     async findByEmail(email: string): Promise<User | null> {
         return this.userRepository.findByEmail(email)
+    }
+
+    async findById(id: string): Promise<User | null> {
+        return this.userRepository.findById(id)
     }
 }
