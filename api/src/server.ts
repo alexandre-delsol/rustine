@@ -1,18 +1,31 @@
 import Fastify from "fastify"
-import { JsonUserRepository } from "./repositories/json-user.repository.js"
-import { UserService } from "./services/user.service.js"
-import { UserController } from "./controllers/user.controller.js"
-import { userRoutes } from "./routes/user.routes.js"
-import { InitialUserService } from "./services/initial-user.service.js"
+import "dotenv/config"
 import cors from "@fastify/cors"
+
+import { JsonUserRepository } from "./repositories/json-user.repository.js"
+
+import { UserService } from "./services/user.service.js"
+import { InitialUserService } from "./services/initial-user.service.js"
+import { AuthService } from "./services/auth.service.js"
+
+import { UserController } from "./controllers/user.controller.js"
+import { AuthController } from "./controllers/auth.controller.js"
+
+import { userRoutes } from "./routes/user.routes.js"
+import { authRoutes } from "./routes/auth.routes.js"
+
 const app = Fastify({
     logger: true,
 })
 
 const userRepository = new JsonUserRepository()
+
 const userService = new UserService(userRepository)
 const initialUserService = new InitialUserService(userService)
+const authService = new AuthService(userService)
+
 const userController = new UserController(userService)
+const authController = new AuthController(authService)
 
 app.register(cors, {
     origin: "http://localhost:5173"
@@ -27,6 +40,10 @@ app.get("/health", async () => {
 
 app.register(async (instance) => {
     await userRoutes(instance, userController)
+})
+
+app.register(async (instance) => {
+    await authRoutes(instance, authController)
 })
 
 const start = async (): Promise<void> => {
