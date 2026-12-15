@@ -72,8 +72,10 @@ const appointmentService = new AppointmentService(
 )
 
 const appointmentController = new AppointmentController(
-    appointmentService
+    appointmentService,
+    userService
 )
+
 const availabilityService = new AvailabilityService(
     appointmentRepository,
     serviceService

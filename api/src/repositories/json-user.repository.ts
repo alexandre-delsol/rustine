@@ -43,6 +43,12 @@ export class JsonUserRepository implements UserRepository {
         return users.find((user) => user.email === email) ?? null
     }
 
+    async findById(id: string): Promise<User | null> {
+        const users = await this.readUsers()
+
+        return users.find((user) => user.id === id) ?? null
+    }
+
     async save(user: User): Promise<void> {
         const users = await this.readUsers()
 

@@ -1,4 +1,3 @@
-
 <template>
     <main class="min-h-screen bg-[#F7F3E9] px-6 py-10 md:px-10">
         <div class="mx-auto max-w-7xl">
@@ -35,32 +34,32 @@
                 <div class="grid gap-6 md:grid-cols-2">
 
                     <!-- Appointments -->
-                    <article class="rounded-2xl border border-[#E5DDCE] bg-white p-6 shadow-sm">
-                        <div class="mb-5 flex items-center justify-between">
-                            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-[#E8EFE8] text-2xl">
-                                📅
-                            </div>
+                    <div class="rounded-2xl border border-[#E5DDCE] bg-white p-6 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-xl font-semibold text-[#244C38]">
+                                Rendez-vous
+                            </h2>
 
-                            <span class="rounded-full bg-[#F2EBDD] px-3 py-1 text-xs font-semibold text-[#8A6B43]">
-                                À développer
+                            <span class="rounded-full bg-green-100 px-3 py-1 text-sm text-green-800">
+                                Disponible
                             </span>
                         </div>
 
-                        <h3 class="font-heading text-xl font-bold text-[#244C38]">
-                            Rendez-vous
-                        </h3>
-
-                        <p class="mt-3 min-h-12 text-sm leading-6 text-[#766B5E]">
-                            Consultez les réservations, gérez les disponibilités
-                            et organisez le planning de l'atelier.
+                        <p class="mt-3 text-[#766B5E]">
+                            Consultez les réservations effectuées par les clients.
                         </p>
 
-                        <ul class="mt-5 space-y-2 text-sm text-[#3D3329]">
-                            <li>• Consultation des réservations</li>
-                            <li>• Gestion des créneaux disponibles</li>
-                            <li>• Organisation du planning</li>
+                        <ul class="mt-4 space-y-2 text-sm text-[#766B5E]">
+                            <li>• Consultation des rendez-vous</li>
+                            <li>• Date et prestation réservées</li>
+                            <li>• Suivi du statut des réservations</li>
                         </ul>
-                    </article>
+
+                        <RouterLink to="/manager/appointments"
+                            class="mt-6 inline-block rounded-lg bg-[#244C38] px-4 py-2 text-white transition hover:bg-[#193A2A]">
+                            Consulter les réservations
+                        </RouterLink>
+                    </div>
 
                     <!-- Repairs -->
                     <article class="rounded-2xl border border-[#E5DDCE] bg-white p-6 shadow-sm">
@@ -118,17 +117,13 @@
                         </ul>
 
                         <div class="mt-6 flex flex-wrap gap-3">
-                            <RouterLink
-                                to="/manager/parts"
-                                class="rounded-full bg-[#244C38] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#193A2A]"
-                            >
+                            <RouterLink to="/manager/parts"
+                                class="rounded-full bg-[#244C38] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#193A2A]">
                                 Consulter le stock
                             </RouterLink>
 
-                            <RouterLink
-                                to="/manager/parts/new"
-                                class="rounded-full border border-[#244C38] px-5 py-3 text-sm font-semibold text-[#244C38] transition hover:bg-[#E8EFE8]"
-                            >
+                            <RouterLink to="/manager/parts/new"
+                                class="rounded-full border border-[#244C38] px-5 py-3 text-sm font-semibold text-[#244C38] transition hover:bg-[#E8EFE8]">
                                 Ajouter une pièce
                             </RouterLink>
                         </div>

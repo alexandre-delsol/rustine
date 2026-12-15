@@ -64,5 +64,53 @@
     "email": "exemple2@rustine.fr",
     "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$+CKVgBSV9zlCvdgDUFenEw$RjVD26ZMwEi3znnjApS5svLTo+SHJ7wPTrfnNI+bpW0",
     "role": "CLIENT"
+  },
+  {
+    "id": "10f2a94a-40ad-409a-9345-c8657f15d470",
+    "email": "gregoire@rustine.fr",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$mfIOHuG4STYX9HTDz4IZhw$zYOCXGNq9tCBilViCwog4aLSMIKqTsiV7r0029IdkgQ",
+    "role": "CLIENT"
+  },
+  {
+    "id": "f028cbdc-7231-44be-aedd-b8e9252f488b",
+    "email": "kevin@rustine.fr",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$cqiuGY7kJ8lJ3e+VhvqoQQ$hhGAx/S9iy7DDHucK6t/FSk4k8RiiCtRRp+d0Ki/LBg",
+    "role": "CLIENT"
+  },
+  {
+    "id": "970cc458-71c2-4f02-b11a-6ac8c078de4e",
+    "email": "louis@rustine.fr",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$eaGqaCqIWn6Zoa/AdkBVfg$AcTJGtmkmNW/E10MxLcrz+mure5Ud/jdvGA4WRwzlPY",
+    "role": "CLIENT"
+  },
+  {
+    "id": "42034f4b-62e9-4cd0-b4b6-91fc88a377da",
+    "email": "alhassane@rustine.fr",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$BvCmK92T4CXXIsjRAVvZlw$Oqlps/Wq0C16jcarNkijaFnSmJlUKEunQpRg8tk/gIU",
+    "role": "CLIENT"
+  },
+  {
+    "id": "bb7fe13b-f884-4823-ac82-ceec2f1012bb",
+    "email": "jules@rustine.fr",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$0RzlDBtPYDi8SmfJfvo+9Q$zrTucDy96T/2rHJQpcCCXBuQTW3Zf/iCiOSVq/KIaSg",
+    "role": "CLIENT"
+  },
+  {
+    "id": "0900c7e2-871e-4f43-85b0-8b3d11b27637",
+    "email": "lino@rustine.fr",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$jY8YbJeqqzYtj7Xsc5Jn2Q$8TZFgTkC8FXBbnJqY4WUhrMbxzYZbtIkCuXx16Eo+nw",
+    "role": "CLIENT"
+  },
+  {
+    "id": "db052915-e697-46b8-8397-43781cf04ff6",
+    "email": "martin@rustine.fr",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$FOe0o8d4+kgDG9fSuEp2nQ$ZGtm4Kgfct3hQ5PVBHuGQrzSFyC6H+YL/g9NroBjn6E",
+    "role": "CLIENT"
+  },
+  {
+    "id": "c127022d-d3a6-49f9-81d3-4318203516ce",
+    "email": "maxime@rustine.fr",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$u9dGJmO+WYQU4QQG7CToNQ$dAZxb6foVrbdu8aTGVCRDQHmkxv7N/QxuaG1UdXAIQY",
+    "role": "CLIENT"
   }
 ]

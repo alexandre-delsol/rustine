@@ -1,12 +1,102 @@
 [
   {
-    "id": "bf89bb61-7249-468b-b182-9b68e738f91b",
-    "clientId": "abe69f96-18ef-4e96-a36e-5225a3237074",
+    "id": "a1000001-0000-4000-8000-000000000001",
+    "clientId": "10f2a94a-40ad-409a-9345-c8657f15d470",
     "serviceId": "brake-adjustment",
     "mechanicId": null,
-    "startAt": "2026-12-16T09:00:00.000Z",
-    "endAt": "2026-12-16T09:30:00.000Z",
+    "startAt": "2026-12-16T08:00:00.000Z",
+    "endAt": "2026-12-16T08:30:00.000Z",
     "status": "PENDING",
-    "createdAt": "2026-12-15T19:07:51.907Z"
+    "createdAt": "2026-12-10T09:15:00.000Z"
+  },
+  {
+    "id": "a1000002-0000-4000-8000-000000000002",
+    "clientId": "f028cbdc-7231-44be-aedd-b8e9252f488b",
+    "serviceId": "full-service",
+    "mechanicId": null,
+    "startAt": "2026-12-16T09:00:00.000Z",
+    "endAt": "2026-12-16T11:00:00.000Z",
+    "status": "CONFIRMED",
+    "createdAt": "2026-12-11T10:20:00.000Z"
+  },
+  {
+    "id": "a1000003-0000-4000-8000-000000000003",
+    "clientId": "970cc458-71c2-4f02-b11a-6ac8c078de4e",
+    "serviceId": "inner-tube-replacement",
+    "mechanicId": null,
+    "startAt": "2026-12-16T13:00:00.000Z",
+    "endAt": "2026-12-16T13:30:00.000Z",
+    "status": "CANCELLED",
+    "createdAt": "2026-12-12T14:30:00.000Z"
+  },
+  {
+    "id": "a1000004-0000-4000-8000-000000000004",
+    "clientId": "42034f4b-62e9-4cd0-b4b6-91fc88a377da",
+    "serviceId": "gear-adjustment",
+    "mechanicId": null,
+    "startAt": "2026-12-17T08:30:00.000Z",
+    "endAt": "2026-12-17T09:00:00.000Z",
+    "status": "PENDING",
+    "createdAt": "2026-12-12T16:00:00.000Z"
+  },
+  {
+    "id": "a1000005-0000-4000-8000-000000000005",
+    "clientId": "bb7fe13b-f884-4823-ac82-ceec2f1012bb",
+    "serviceId": "chain-replacement",
+    "mechanicId": null,
+    "startAt": "2026-12-17T10:00:00.000Z",
+    "endAt": "2026-12-17T10:45:00.000Z",
+    "status": "CONFIRMED",
+    "createdAt": "2026-12-13T08:45:00.000Z"
+  },
+  {
+    "id": "a1000006-0000-4000-8000-000000000006",
+    "clientId": "0900c7e2-871e-4f43-85b0-8b3d11b27637",
+    "serviceId": "full-service",
+    "mechanicId": null,
+    "startAt": "2026-12-17T13:00:00.000Z",
+    "endAt": "2026-12-17T15:00:00.000Z",
+    "status": "PENDING",
+    "createdAt": "2026-12-13T11:30:00.000Z"
+  },
+  {
+    "id": "a1000007-0000-4000-8000-000000000007",
+    "clientId": "db052915-e697-46b8-8397-43781cf04ff6",
+    "serviceId": "brake-adjustment",
+    "mechanicId": null,
+    "startAt": "2026-12-18T08:00:00.000Z",
+    "endAt": "2026-12-18T08:30:00.000Z",
+    "status": "COMPLETED",
+    "createdAt": "2026-12-08T09:00:00.000Z"
+  },
+  {
+    "id": "a1000008-0000-4000-8000-000000000008",
+    "clientId": "c127022d-d3a6-49f9-81d3-4318203516ce",
+    "serviceId": "inner-tube-replacement",
+    "mechanicId": null,
+    "startAt": "2026-12-18T09:00:00.000Z",
+    "endAt": "2026-12-18T09:30:00.000Z",
+    "status": "CONFIRMED",
+    "createdAt": "2026-12-14T10:15:00.000Z"
+  },
+  {
+    "id": "a1000009-0000-4000-8000-000000000009",
+    "clientId": "10f2a94a-40ad-409a-9345-c8657f15d470",
+    "serviceId": "gear-adjustment",
+    "mechanicId": null,
+    "startAt": "2026-12-19T08:30:00.000Z",
+    "endAt": "2026-12-19T09:00:00.000Z",
+    "status": "PENDING",
+    "createdAt": "2026-12-14T13:20:00.000Z"
+  },
+  {
+    "id": "a1000010-0000-4000-8000-000000000010",
+    "clientId": "f028cbdc-7231-44be-aedd-b8e9252f488b",
+    "serviceId": "chain-replacement",
+    "mechanicId": null,
+    "startAt": "2026-12-19T10:00:00.000Z",
+    "endAt": "2026-12-19T10:45:00.000Z",
+    "status": "CANCELLED",
+    "createdAt": "2026-12-14T15:00:00.000Z"
   }
 ]

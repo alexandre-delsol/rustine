@@ -1,4 +1,3 @@
-
 import type { FastifyPluginAsync } from "fastify"
 
 import { authenticate } from "../middlewares/auth.middleware.js"

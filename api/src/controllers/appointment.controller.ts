@@ -1,5 +1,6 @@
 import type { FastifyReply, FastifyRequest } from "fastify"
 import type { AppointmentService } from "../services/appointment.service.js"
+import type { UserService } from "../services/user.service.js"
 
 interface CreateAppointmentBody {
     serviceId: string
@@ -8,8 +9,9 @@ interface CreateAppointmentBody {
 
 export class AppointmentController {
     constructor(
-        private readonly appointmentService: AppointmentService
-    ) {}
+        private readonly appointmentService: AppointmentService,
+        private readonly userService: UserService
+    ) { }
 
     async create(
         request: FastifyRequest<{
@@ -46,6 +48,43 @@ export class AppointmentController {
                 : "Unable to create appointment"
 
             reply.status(400).send({ message })
+        }
+    }
+
+    async findAll(
+        request: FastifyRequest,
+        reply: FastifyReply
+    ): Promise<void> {
+        try {
+            if (!request.user) {
+                reply.status(401).send({
+                    message: "Authentication required"
+                })
+                return
+            }
+
+            const appointments = await this.appointmentService.findAll()
+
+            const enrichedAppointments = await Promise.all(
+                appointments.map(async (appointment) => {
+                    const client = await this.userService.findById(
+                        appointment.clientId
+                    )
+
+                    return {
+                        ...appointment,
+                        clientEmail: client?.email ?? "Client inconnu"
+                    }
+                })
+            )
+
+            reply.status(200).send(enrichedAppointments)
+        } catch (error) {
+            const message = error instanceof Error
+                ? error.message
+                : "Unable to retrieve appointments"
+
+            reply.status(500).send({ message })
         }
     }
 }
