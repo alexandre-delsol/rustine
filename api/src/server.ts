@@ -68,7 +68,8 @@ const appointmentRepository = new JsonAppointmentRepository()
 
 const appointmentService = new AppointmentService(
     appointmentRepository,
-    serviceService
+    serviceService,
+    userService
 )
 
 const appointmentController = new AppointmentController(

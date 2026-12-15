@@ -60,4 +60,8 @@ export class JsonUserRepository implements UserRepository {
             "utf-8"
         )
     }
+
+    async findAll(): Promise<User[]> {
+        return this.readUsers()
+    }
 }
