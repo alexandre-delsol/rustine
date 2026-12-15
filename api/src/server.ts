@@ -21,6 +21,11 @@ import { InitialServiceService } from "./services/initial-service.service.js"
 
 import { ServiceController } from "./controllers/service.controller.js"
 import { serviceRoutes } from "./routes/service.routes.js"
+
+import { JsonPartRepository } from "./repositories/json-part.repository.js"
+import { PartService } from "./services/part.service.js"
+import { InitialPartService } from "./services/initial-part.service.js"
+
 const app = Fastify({
     logger: true,
 })
@@ -41,6 +46,10 @@ const serviceService = new ServiceService(serviceRepository)
 const initialServiceService = new InitialServiceService(serviceService)
 
 const serviceController = new ServiceController(serviceService)
+
+const partRepository = new JsonPartRepository()
+const partService = new PartService(partRepository)
+const initialPartService = new InitialPartService(partService)
 
 app.register(cors, {
     origin: "http://localhost:5173"
@@ -71,7 +80,8 @@ const start = async (): Promise<void> => {
     try {
         await initialUserService.initialize()
         await initialServiceService.initialize()
-        
+        await initialPartService.initialize()
+
         await app.listen({
             port: 3000,
             host: "127.0.0.1",
