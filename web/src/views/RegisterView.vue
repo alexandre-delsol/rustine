@@ -1,13 +1,17 @@
 <script setup lang="ts">
 import { NFormItem, NInput, NButton, NAlert, NText } from "naive-ui"
 import { ref, computed } from "vue"
+import { useRouter } from "vue-router"
 import { register } from "../services/auth.service"
+import { useAuthStore } from "../stores/auth.store"
+
+const router = useRouter()
+const authStore = useAuthStore()
 
 const email = ref("")
 const password = ref("")
 const passwordConfirm = ref("")
 const errorMessage = ref("")
-const successMessage = ref("")
 const isSubmitting = ref(false)
 
 const passwordRules = computed(() => [
@@ -39,7 +43,6 @@ const canSubmit = computed(() =>
 
 async function handleSubmit(): Promise<void> {
     errorMessage.value = ""
-    successMessage.value = ""
 
     if (!canSubmit.value) {
         errorMessage.value = "Veuillez vérifier les informations saisies."
@@ -49,13 +52,24 @@ async function handleSubmit(): Promise<void> {
     isSubmitting.value = true
 
     try {
-        const createdUser = await register(email.value, password.value)
+        await register(email.value, password.value)
 
-        successMessage.value = `Compte créé avec succès pour ${createdUser.email}.`
+        await authStore.login(email.value, password.value)
 
-        email.value = ""
-        password.value = ""
-        passwordConfirm.value = ""
+        const dashboardRoutes = {
+            CLIENT: "client-dashboard",
+            MECHANIC: "mechanic-dashboard",
+            MANAGER: "manager-dashboard"
+        } as const
+
+        const role = authStore.user?.role
+
+        if (!role) {
+            throw new Error("Impossible de récupérer le rôle utilisateur.")
+        }
+
+        await router.push({ name: dashboardRoutes[role] })
+
     } catch (error) {
         errorMessage.value = error instanceof Error
             ? error.message
@@ -68,16 +82,6 @@ async function handleSubmit(): Promise<void> {
 
 <template>
     <main class="min-h-screen bg-[#F7F3E9] text-[#3D3329]">
-
-        <header class="mx-auto flex max-w-7xl items-center justify-between px-6 py-6">
-            <RouterLink to="/" class="font-heading text-3xl text-[#244C38]">
-                Rustine<span class="text-[#C46B42]">.</span>
-            </RouterLink>
-
-            <RouterLink to="/" class="text-sm font-medium text-[#76695B] transition hover:text-[#244C38]">
-                ← Retour à l'accueil
-            </RouterLink>
-        </header>
 
         <section class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-12 md:grid-cols-2 md:py-20">
 
@@ -203,9 +207,9 @@ async function handleSubmit(): Promise<void> {
 
                 <p class="text-center text-sm text-[#76695B]">
                     Déjà membre ?
-                    <span class="font-semibold text-[#244C38]">
-                        Bientôt disponible
-                    </span>
+                    <RouterLink to="/login" class="font-semibold text-[#244C38] transition hover:text-[#C46B42]">
+                        Se connecter
+                    </RouterLink>
                 </p>
             </div>
         </section>
