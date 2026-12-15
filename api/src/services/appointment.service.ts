@@ -2,14 +2,16 @@ import { Appointment } from "../domain/appointment.js"
 import type { AppointmentProps } from "../domain/appointment.js"
 import type { AppointmentRepository } from "../repositories/appointment.repository.js"
 import type { ServiceService } from "./service.service.js"
+import type { UserService } from "./user.service.js"
 
 type CreateAppointmentData = Omit<AppointmentProps, "endAt">
 
 export class AppointmentService {
     constructor(
         private readonly appointmentRepository: AppointmentRepository,
-        private readonly serviceService: ServiceService
-    ) {}
+        private readonly serviceService: ServiceService,
+        private readonly userService: UserService
+    ) { }
 
     async findAll(): Promise<Appointment[]> {
         return this.appointmentRepository.findAll()
@@ -65,10 +67,29 @@ export class AppointmentService {
             throw new Error("No available workstation")
         }
 
-        if (appointmentData.mechanicId) {
+        let mechanicId = appointmentData.mechanicId
+
+        if (!mechanicId) {
+            const users = await this.userService.findAll()
+
+            const mechanics = users.filter(
+                (user) => user.role === "MECHANIC"
+            )
+
+            const availableMechanic = mechanics.find((mechanic) => {
+                return !overlappingAppointments.some(
+                    (appointment) => appointment.mechanicId === mechanic.id
+                )
+            })
+
+            if (!availableMechanic) {
+                throw new Error("No available mechanic")
+            }
+
+            mechanicId = availableMechanic.id
+        } else {
             const mechanicConflict = overlappingAppointments.some(
-                (appointment) =>
-                    appointment.mechanicId === appointmentData.mechanicId
+                (appointment) => appointment.mechanicId === mechanicId
             )
 
             if (mechanicConflict) {
@@ -78,6 +99,7 @@ export class AppointmentService {
 
         const appointment = new Appointment({
             ...appointmentData,
+            mechanicId,
             endAt
         })
 

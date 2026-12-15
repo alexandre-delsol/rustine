@@ -35,4 +35,8 @@ export class UserService {
     async findById(id: string): Promise<User | null> {
         return this.userRepository.findById(id)
     }
+
+    async findAll(): Promise<User[]> {
+        return this.userRepository.findAll()
+    }
 }
