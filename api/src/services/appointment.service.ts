@@ -1,10 +1,14 @@
 import { Appointment } from "../domain/appointment.js"
 import type { AppointmentProps } from "../domain/appointment.js"
 import type { AppointmentRepository } from "../repositories/appointment.repository.js"
+import type { ServiceService } from "./service.service.js"
+
+type CreateAppointmentData = Omit<AppointmentProps, "endAt">
 
 export class AppointmentService {
     constructor(
-        private readonly appointmentRepository: AppointmentRepository
+        private readonly appointmentRepository: AppointmentRepository,
+        private readonly serviceService: ServiceService
     ) {}
 
     async findAll(): Promise<Appointment[]> {
@@ -15,7 +19,9 @@ export class AppointmentService {
         return this.appointmentRepository.findById(id)
     }
 
-    async create(appointmentData: AppointmentProps): Promise<Appointment> {
+    async create(
+        appointmentData: CreateAppointmentData
+    ): Promise<Appointment> {
         const existingAppointment = await this.appointmentRepository.findById(
             appointmentData.id
         )
@@ -24,10 +30,23 @@ export class AppointmentService {
             throw new Error("Appointment already exists")
         }
 
-        this.validatePeriod(
-            appointmentData.startAt,
-            appointmentData.endAt
+        const services = await this.serviceService.findAll()
+        const service = services.find(
+            (item) => item.id === appointmentData.serviceId
         )
+
+        if (!service) {
+            throw new Error("Service not found")
+        }
+
+        const start = new Date(appointmentData.startAt).getTime()
+
+        if (!Number.isFinite(start)) {
+            throw new Error("Invalid appointment period")
+        }
+
+        const end = start + service.duration * 60 * 1000
+        const endAt = new Date(end).toISOString()
 
         const appointments = await this.appointmentRepository.findAll()
 
@@ -38,7 +57,7 @@ export class AppointmentService {
                     appointment.startAt,
                     appointment.endAt,
                     appointmentData.startAt,
-                    appointmentData.endAt
+                    endAt
                 )
         )
 
@@ -57,24 +76,14 @@ export class AppointmentService {
             }
         }
 
-        const appointment = new Appointment(appointmentData)
+        const appointment = new Appointment({
+            ...appointmentData,
+            endAt
+        })
 
         await this.appointmentRepository.save(appointment)
 
         return appointment
-    }
-
-    private validatePeriod(startAt: string, endAt: string): void {
-        const start = new Date(startAt).getTime()
-        const end = new Date(endAt).getTime()
-
-        if (
-            !Number.isFinite(start) ||
-            !Number.isFinite(end) ||
-            start >= end
-        ) {
-            throw new Error("Invalid appointment period")
-        }
     }
 
     private hasOverlap(

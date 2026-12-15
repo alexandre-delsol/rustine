@@ -34,6 +34,9 @@ import { AvailabilityService } from "./services/availability.service.js"
 import { AvailabilityController } from "./controllers/availability.controller.js"
 import { availabilityRoutes } from "./routes/availability.routes.js"
 
+import { AppointmentService } from "./services/appointment.service.js"
+import { AppointmentController } from "./controllers/appointment.controller.js"
+import { appointmentRoutes } from "./routes/appointment.routes.js"
 const app = Fastify({
     logger: true,
 })
@@ -63,6 +66,14 @@ const partController = new PartController(partService)
 
 const appointmentRepository = new JsonAppointmentRepository()
 
+const appointmentService = new AppointmentService(
+    appointmentRepository,
+    serviceService
+)
+
+const appointmentController = new AppointmentController(
+    appointmentService
+)
 const availabilityService = new AvailabilityService(
     appointmentRepository,
     serviceService
@@ -81,6 +92,9 @@ app.register(async (instance) => {
     await availabilityRoutes(instance, availabilityController)
 })
 
+app.register(async (instance) => {
+    await appointmentRoutes(instance, appointmentController)
+})
 
 app.get("/health", async () => {
     return {

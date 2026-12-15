@@ -1,0 +1,51 @@
+import type { FastifyReply, FastifyRequest } from "fastify"
+import type { AppointmentService } from "../services/appointment.service.js"
+
+interface CreateAppointmentBody {
+    serviceId: string
+    startAt: string
+}
+
+export class AppointmentController {
+    constructor(
+        private readonly appointmentService: AppointmentService
+    ) {}
+
+    async create(
+        request: FastifyRequest<{
+            Body: CreateAppointmentBody
+        }>,
+        reply: FastifyReply
+    ): Promise<void> {
+        try {
+            const user = request.user
+
+            if (!user) {
+                reply.status(401).send({
+                    message: "Authentication required"
+                })
+                return
+            }
+
+            const { serviceId, startAt } = request.body
+
+            const appointment = await this.appointmentService.create({
+                id: crypto.randomUUID(),
+                clientId: user.id,
+                serviceId,
+                mechanicId: null,
+                startAt,
+                status: "PENDING",
+                createdAt: new Date().toISOString()
+            })
+
+            reply.status(201).send(appointment)
+        } catch (error) {
+            const message = error instanceof Error
+                ? error.message
+                : "Unable to create appointment"
+
+            reply.status(400).send({ message })
+        }
+    }
+}
