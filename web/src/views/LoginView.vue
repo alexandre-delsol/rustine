@@ -50,18 +50,6 @@ async function handleSubmit(): Promise<void> {
 
 <template>
     <main class="min-h-screen bg-[#F7F3E9] px-6 py-10">
-        <header class="mx-auto flex max-w-6xl items-center justify-between">
-            <RouterLink to="/" class="font-heading text-3xl text-[#244C38]">
-                Rustine<span class="text-[#C46B42]">.</span>
-            </RouterLink>
-
-            <RouterLink
-                to="/"
-                class="text-sm text-[#3D3329] hover:text-[#C46B42]"
-            >
-                Retour à l'accueil
-            </RouterLink>
-        </header>
 
         <section class="mx-auto grid max-w-5xl items-center gap-12 py-20 md:grid-cols-2">
             <div>

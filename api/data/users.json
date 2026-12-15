@@ -40,5 +40,17 @@
     "email": "exemple@rustine.fr",
     "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$RGsOYEg/wE9Njo0fGavC0A$rrQo70tZOcYhuFAZwqtm1MxAtsFS67ucb/FKofex2u8",
     "role": "CLIENT"
+  },
+  {
+    "id": "304fd264-4d8a-40bc-8b90-02542ed20efc",
+    "email": "titi@rustine.fr",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$QBMI+/xpmNKt6VsIzuFXnQ$KYDuEkGvVE6tE43o8RLli7iuxy0d6/RKqvQFvV3BVak",
+    "role": "CLIENT"
+  },
+  {
+    "id": "fc9cdd15-ac5f-4aa6-af37-fd14db33b60d",
+    "email": "toto@rustine.fr",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$Jn3rz+3VihWL2uANVA9pjw$HmULylWLmksxKFajRIGYy55aKQ/8w1VXwexxLTgfWRg",
+    "role": "CLIENT"
   }
 ]

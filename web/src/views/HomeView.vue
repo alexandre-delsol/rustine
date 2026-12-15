@@ -4,24 +4,6 @@
 <template>
     <main class="min-h-screen bg-[#F7F3E9] text-[#3D3329]">
 
-        <header class="mx-auto flex max-w-7xl items-center justify-between px-6 py-6">
-
-            <RouterLink to="/" class="font-heading text-3xl text-[#244C38]">
-                Rustine<span class="text-[#C46B42]">.</span>
-            </RouterLink>
-            <div class="flex gap-2">
-            <RouterLink to="/register"
-                class="rounded-full border border-[#244C38] px-6 py-2.5 text-sm font-semibold text-[#244C38] transition hover:bg-[#244C38] hover:text-[#F7F3E9]">
-                Créer un compte
-            </RouterLink>
-
-            <RouterLink to="/login"
-                class="rounded-full bg-[#244C38] px-6 py-2.5 text-sm font-semibold text-[#F7F3E9] transition hover:bg-[#C46B42]">
-                Se connecter
-            </RouterLink>
-            </div>
-        </header>
-
         <section class="mx-auto grid max-w-7xl items-center gap-16 px-6 py-20 md:grid-cols-2 md:py-28">
 
             <div>
