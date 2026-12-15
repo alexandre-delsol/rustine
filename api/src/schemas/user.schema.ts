@@ -35,3 +35,12 @@ export const userSchema = z.object({
 })
 
 export const usersSchema = z.array(userSchema)
+
+export const loginSchema = z.object({
+    email: z.email({ error: "Veuillez saisir une adresse email valide." }),
+    password: z.string().min(1, {
+        error: "Le mot de passe est obligatoire."
+    })
+})
+
+export type LoginInput = z.infer<typeof loginSchema>

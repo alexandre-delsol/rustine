@@ -34,5 +34,11 @@
     "email": "titi@example.com",
     "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$4HFocVr+xrpihKb+Jtzjvw$EcwRUFN3zUDbJ58LHJNobpcDAgNjPAxmBDDn34jOfLw",
     "role": "CLIENT"
+  },
+  {
+    "id": "437df6be-885c-4902-9b82-e6fdc58f366a",
+    "email": "exemple@rustine.fr",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$RGsOYEg/wE9Njo0fGavC0A$rrQo70tZOcYhuFAZwqtm1MxAtsFS67ucb/FKofex2u8",
+    "role": "CLIENT"
   }
 ]
