@@ -7,20 +7,29 @@ interface RegisterResponse {
     role: "CLIENT" | "MECHANIC" | "MANAGER"
 }
 
+interface LoginResponse {
+    token: string
+    user: {
+        id: string
+        email: string
+        role: "CLIENT" | "MECHANIC" | "MANAGER"
+    }
+}
+
 interface ApiError {
     message: string
 }
 
-export async function register(
-    email: string,
-    password: string
-): Promise<RegisterResponse> {
-    const response = await fetch(`${API_URL}/users/register`, {
+async function apiRequest<T>(
+    endpoint: string,
+    body: Record<string, string>
+): Promise<T> {
+    const response = await fetch(`${API_URL}${endpoint}`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
         },
-        body: JSON.stringify({ email, password })
+        body: JSON.stringify(body)
     })
 
     const data: unknown = await response.json()
@@ -30,5 +39,25 @@ export async function register(
         throw new Error(error.message)
     }
 
-    return data as RegisterResponse
+    return data as T
+}
+
+export function register(
+    email: string,
+    password: string
+): Promise<RegisterResponse> {
+    return apiRequest<RegisterResponse>("/users/register", {
+        email,
+        password
+    })
+}
+
+export function login(
+    email: string,
+    password: string
+): Promise<LoginResponse> {
+    return apiRequest<LoginResponse>("/users/login", {
+        email,
+        password
+    })
 }
