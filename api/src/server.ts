@@ -1,4 +1,3 @@
-
 import Fastify from "fastify"
 import "dotenv/config"
 import cors from "@fastify/cors"
@@ -16,6 +15,9 @@ import { userRoutes } from "./routes/user.routes.js"
 import { authRoutes } from "./routes/auth.routes.js"
 import { protectedRoutes } from "./routes/protected.routes.js"
 
+import { JsonServiceRepository } from "./repositories/json-service.repository.js"
+import { ServiceService } from "./services/service.service.js"
+import { InitialServiceService } from "./services/initial-service.service.js"
 const app = Fastify({
     logger: true,
 })
@@ -30,6 +32,10 @@ const authService = new AuthService(userService)
 
 const userController = new UserController(userService)
 const authController = new AuthController(authService)
+
+const serviceRepository = new JsonServiceRepository()
+const serviceService = new ServiceService(serviceRepository)
+const initialServiceService = new InitialServiceService(serviceService)
 
 app.register(cors, {
     origin: "http://localhost:5173"
@@ -55,7 +61,8 @@ app.register(protectedRoutes)
 const start = async (): Promise<void> => {
     try {
         await initialUserService.initialize()
-
+        await initialServiceService.initialize()
+        
         await app.listen({
             port: 3000,
             host: "127.0.0.1",
