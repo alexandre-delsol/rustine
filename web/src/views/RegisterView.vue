@@ -182,10 +182,6 @@ async function handleSubmit(): Promise<void> {
                         {{ errorMessage }}
                     </n-alert>
 
-                    <n-alert v-if="successMessage" type="success" class="mb-4">
-                        {{ successMessage }}
-                    </n-alert>
-
                     <ul class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
                         <li v-for="rule in passwordRules" :key="rule.label">
                             <n-text :type="!password ? 'default' : rule.valid ? 'success' : 'error'"
