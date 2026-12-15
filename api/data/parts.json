@@ -3,7 +3,7 @@
     "id": "inner-tube-700",
     "name": "Chambre à air 700",
     "description": "Chambre à air pour vélo de route ou vélo urbain.",
-    "quantity": 20,
+    "quantity": 21,
     "unitPrice": 5.5,
     "minimumStock": 5
   },
@@ -37,6 +37,30 @@
     "description": "Câble de remplacement pour système de freinage.",
     "quantity": 15,
     "unitPrice": 3,
+    "minimumStock": 5
+  },
+  {
+    "id": "76fc7533-efd1-489a-a0a1-b5db9cdb5597",
+    "name": "Pneu VTT 26 pouces",
+    "description": "Pneu de remplacement pour vélo tout terrain.",
+    "quantity": 8,
+    "unitPrice": 24.9,
+    "minimumStock": 2
+  },
+  {
+    "id": "5f7555bf-d057-4bcb-ad56-c0215b569dda",
+    "name": "Pneu VTT 26 pouces",
+    "description": "Pneu VTT polyvalent pour roue de 26 pouces",
+    "quantity": 8,
+    "unitPrice": 24.9,
+    "minimumStock": 2
+  },
+  {
+    "id": "8164060f-8fad-4467-ad3c-0830b471a8e7",
+    "name": "Plaquettes de frein V-Brake",
+    "description": "Paire de patins de frein compatibles avec les freins V-Brake",
+    "quantity": 15,
+    "unitPrice": 6.5,
     "minimumStock": 5
   }
 ]
