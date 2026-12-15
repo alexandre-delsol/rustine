@@ -52,5 +52,11 @@
     "email": "toto@rustine.fr",
     "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$Jn3rz+3VihWL2uANVA9pjw$HmULylWLmksxKFajRIGYy55aKQ/8w1VXwexxLTgfWRg",
     "role": "CLIENT"
+  },
+  {
+    "id": "abe69f96-18ef-4e96-a36e-5225a3237074",
+    "email": "client@rustine.fr",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$2pEJUqPo1g/d++JG9Xphjg$8yXG0AmeGZnGcJiymEE/tCCsLT20Inn3pi/vTVNjRDM",
+    "role": "CLIENT"
   }
 ]

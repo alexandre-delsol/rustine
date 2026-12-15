@@ -1,3 +1,4 @@
+
 import Fastify from "fastify"
 import "dotenv/config"
 import cors from "@fastify/cors"
@@ -13,10 +14,13 @@ import { AuthController } from "./controllers/auth.controller.js"
 
 import { userRoutes } from "./routes/user.routes.js"
 import { authRoutes } from "./routes/auth.routes.js"
+import { protectedRoutes } from "./routes/protected.routes.js"
 
 const app = Fastify({
     logger: true,
 })
+
+app.decorateRequest("user", null)
 
 const userRepository = new JsonUserRepository()
 
@@ -45,6 +49,8 @@ app.register(async (instance) => {
 app.register(async (instance) => {
     await authRoutes(instance, authController)
 })
+
+app.register(protectedRoutes)
 
 const start = async (): Promise<void> => {
     try {
