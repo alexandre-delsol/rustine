@@ -49,4 +49,24 @@ export class JsonPartRepository implements PartRepository {
             "utf-8"
         )
     }
+
+    async update(part: Part): Promise<void> {
+        const parts = await this.readParts()
+
+        const partIndex = parts.findIndex(
+            (existingPart) => existingPart.id === part.id
+        )
+
+        if (partIndex === -1) {
+            throw new Error("Part not found")
+        }
+
+        parts[partIndex] = part
+
+        await writeFile(
+            this.filePath,
+            JSON.stringify(parts, null, 2),
+            "utf-8"
+        )
+    }
 }

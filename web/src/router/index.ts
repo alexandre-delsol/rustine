@@ -1,4 +1,3 @@
-
 import { createRouter, createWebHistory } from "vue-router"
 import HomeView from "../views/HomeView.vue"
 import RegisterView from "../views/RegisterView.vue"
@@ -8,6 +7,9 @@ import MechanicDashboardView from "../views/MechanicDashboardView.vue"
 import ManagerDashboardView from "../views/ManagerDashboardView.vue"
 import { useAuthStore } from "../stores/auth.store"
 import ServiceCatalogView from "../views/ServiceCatalogView.vue"
+import AddPartView from "../views/AddPartView.vue"
+import PartsStockView from "../views/PartsStockView.vue"
+import EditPartView from "../views/EditPartView.vue"
 const routes = [
   {
     path: "/",
@@ -46,7 +48,35 @@ const routes = [
     path: "/services",
     name: "service-catalog",
     component: ServiceCatalogView
+  },
+  {
+    path: "/manager/parts/new",
+    name: "add-part",
+    component: AddPartView,
+    meta: {
+      requiresAuth: true,
+      roles: ["MANAGER"]
+    },
+  },
+  {
+    path: "/manager/parts",
+    name: "parts-stock",
+    component: PartsStockView,
+    meta: {
+      requiresAuth: true,
+      roles: ["MANAGER"]
+    }
+  },
+  {
+    path: "/manager/parts/:id/edit",
+    name: "edit-part",
+    component: EditPartView,
+    meta: {
+      requiresAuth: true,
+      roles: ["MANAGER"]
+    }
   }
+
 ]
 
 const router = createRouter({

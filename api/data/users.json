@@ -58,5 +58,11 @@
     "email": "client@rustine.fr",
     "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$2pEJUqPo1g/d++JG9Xphjg$8yXG0AmeGZnGcJiymEE/tCCsLT20Inn3pi/vTVNjRDM",
     "role": "CLIENT"
+  },
+  {
+    "id": "28c84421-7078-4a86-9a6a-dddf90ff6ceb",
+    "email": "exemple2@rustine.fr",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$+CKVgBSV9zlCvdgDUFenEw$RjVD26ZMwEi3znnjApS5svLTo+SHJ7wPTrfnNI+bpW0",
+    "role": "CLIENT"
   }
 ]

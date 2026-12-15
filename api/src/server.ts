@@ -26,6 +26,9 @@ import { JsonPartRepository } from "./repositories/json-part.repository.js"
 import { PartService } from "./services/part.service.js"
 import { InitialPartService } from "./services/initial-part.service.js"
 
+import { PartController } from "./controllers/part.controller.js"
+import { partRoutes } from "./routes/part.routes.js"
+
 const app = Fastify({
     logger: true,
 })
@@ -51,9 +54,14 @@ const partRepository = new JsonPartRepository()
 const partService = new PartService(partRepository)
 const initialPartService = new InitialPartService(partService)
 
-app.register(cors, {
-    origin: "http://localhost:5173"
+const partController = new PartController(partService)
+
+await app.register(cors, {
+    origin: "http://localhost:5173",
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"]
 })
+
 
 app.get("/health", async () => {
     return {
@@ -72,6 +80,10 @@ app.register(async (instance) => {
 
 app.register(async (instance) => {
     await authRoutes(instance, authController)
+})
+
+app.register(async (instance) => {
+    await partRoutes(instance, partController)
 })
 
 app.register(protectedRoutes)
