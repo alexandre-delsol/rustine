@@ -52,6 +52,22 @@ export class AppointmentService {
 
         const appointments = await this.appointmentRepository.findAll()
 
+        const duplicateAppointment = appointments.find(
+            (appointment) =>
+                appointment.clientId === appointmentData.clientId &&
+                appointment.status !== "CANCELLED" &&
+                this.hasOverlap(
+                    appointment.startAt,
+                    appointment.endAt,
+                    appointmentData.startAt,
+                    endAt
+                )
+        )
+
+        if (duplicateAppointment) {
+            throw new Error("You already have an appointment during this period")
+        }
+
         const overlappingAppointments = appointments.filter(
             (appointment) =>
                 appointment.status !== "CANCELLED" &&

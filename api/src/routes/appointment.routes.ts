@@ -42,4 +42,15 @@ export async function appointmentRoutes(
         },
         controller.findAll.bind(controller)
     )
+    
+    app.get(
+        "/appointments/me",
+        {
+            preHandler: [
+                authenticate,
+                authorizeRoles("MECHANIC")
+            ]
+        },
+        controller.findMine.bind(controller)
+    )
 }

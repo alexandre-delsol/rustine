@@ -20,3 +20,20 @@ export async function getAppointments(
 
     return data
 }
+
+export async function getMyAppointments(token: string): Promise<Appointment[]> {
+    const response = await fetch(`${API_URL}/appointments/me`, {
+        method: "GET",
+        headers: {
+            Authorization: `Bearer ${token}`
+        }
+    })
+
+    const data = await response.json()
+
+    if (!response.ok) {
+        throw new Error(data.message ?? "Unable to fetch mechanic appointments")
+    }
+
+    return data
+}
