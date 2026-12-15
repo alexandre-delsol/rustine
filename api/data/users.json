@@ -28,5 +28,11 @@
     "email": "mechanic3@rustine.fr",
     "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$kbKheH4muFYsmmLiehndsw$f464neE83s92gt5v3Pz9nFM2C9xYMufzQA4z0E4E3Ec",
     "role": "MECHANIC"
+  },
+  {
+    "id": "a4688423-5018-4f47-bf10-6e19ce4f1d2c",
+    "email": "titi@example.com",
+    "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$4HFocVr+xrpihKb+Jtzjvw$EcwRUFN3zUDbJ58LHJNobpcDAgNjPAxmBDDn34jOfLw",
+    "role": "CLIENT"
   }
 ]

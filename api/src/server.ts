@@ -4,7 +4,7 @@ import { UserService } from "./services/user.service.js"
 import { UserController } from "./controllers/user.controller.js"
 import { userRoutes } from "./routes/user.routes.js"
 import { InitialUserService } from "./services/initial-user.service.js"
-
+import cors from "@fastify/cors"
 const app = Fastify({
     logger: true,
 })
@@ -13,6 +13,10 @@ const userRepository = new JsonUserRepository()
 const userService = new UserService(userRepository)
 const initialUserService = new InitialUserService(userService)
 const userController = new UserController(userService)
+
+app.register(cors, {
+    origin: "http://localhost:5173"
+})
 
 app.get("/health", async () => {
     return {
