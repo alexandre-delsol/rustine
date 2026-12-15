@@ -87,4 +87,45 @@ export class AppointmentController {
             reply.status(500).send({ message })
         }
     }
+
+    async findMine(
+        request: FastifyRequest,
+        reply: FastifyReply
+    ): Promise<void> {
+        try {
+            if (!request.user) {
+                reply.status(401).send({
+                    message: "Authentication required"
+                })
+                return
+            }
+
+            const appointments = await this.appointmentService.findAll()
+
+            const mechanicAppointments = appointments.filter(
+                (appointment) => appointment.mechanicId === request.user?.id
+            )
+
+            const enrichedAppointments = await Promise.all(
+                mechanicAppointments.map(async (appointment) => {
+                    const client = await this.userService.findById(
+                        appointment.clientId
+                    )
+
+                    return {
+                        ...appointment,
+                        clientEmail: client?.email ?? "Client inconnu"
+                    }
+                })
+            )
+
+            reply.status(200).send(enrichedAppointments)
+        } catch (error) {
+            const message = error instanceof Error
+                ? error.message
+                : "Unable to retrieve mechanic appointments"
+
+            reply.status(500).send({ message })
+        }
+    }
 }
