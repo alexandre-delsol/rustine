@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "id": "bf89bb61-7249-468b-b182-9b68e738f91b",
+    "clientId": "abe69f96-18ef-4e96-a36e-5225a3237074",
+    "serviceId": "brake-adjustment",
+    "mechanicId": null,
+    "startAt": "2026-12-16T09:00:00.000Z",
+    "endAt": "2026-12-16T09:30:00.000Z",
+    "status": "PENDING",
+    "createdAt": "2026-12-15T19:07:51.907Z"
+  }
+]
