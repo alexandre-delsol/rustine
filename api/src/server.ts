@@ -29,6 +29,11 @@ import { InitialPartService } from "./services/initial-part.service.js"
 import { PartController } from "./controllers/part.controller.js"
 import { partRoutes } from "./routes/part.routes.js"
 
+import { JsonAppointmentRepository } from "./repositories/json-appointment.repository.js"
+import { AvailabilityService } from "./services/availability.service.js"
+import { AvailabilityController } from "./controllers/availability.controller.js"
+import { availabilityRoutes } from "./routes/availability.routes.js"
+
 const app = Fastify({
     logger: true,
 })
@@ -56,10 +61,24 @@ const initialPartService = new InitialPartService(partService)
 
 const partController = new PartController(partService)
 
+const appointmentRepository = new JsonAppointmentRepository()
+
+const availabilityService = new AvailabilityService(
+    appointmentRepository,
+    serviceService
+)
+
+const availabilityController = new AvailabilityController(
+    availabilityService
+)
 await app.register(cors, {
     origin: "http://localhost:5173",
     methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"]
+})
+
+app.register(async (instance) => {
+    await availabilityRoutes(instance, availabilityController)
 })
 
 
