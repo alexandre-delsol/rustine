@@ -19,6 +19,23 @@ export class QuoteService {
         return this.quoteRepository.findAll()
     }
 
+    async findByClientId(clientId: string): Promise<Quote[]> {
+        const [quotes, appointments] = await Promise.all([
+            this.quoteRepository.findAll(),
+            this.appointmentService.findAll()
+        ])
+
+        const clientAppointmentIds = new Set(
+            appointments
+                .filter((appointment) => appointment.clientId === clientId)
+                .map((appointment) => appointment.id)
+        )
+
+        return quotes.filter((quote) =>
+            clientAppointmentIds.has(quote.appointmentId)
+        )
+    }
+
     async create(data: CreateQuoteData): Promise<Quote> {
         const appointment = await this.appointmentService.findById(
             data.appointmentId
