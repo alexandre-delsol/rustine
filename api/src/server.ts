@@ -100,7 +100,7 @@ const availabilityController = new AvailabilityController(
     availabilityService
 )
 await app.register(cors, {
-    origin: "http://localhost:5173",
+    origin: process.env.FRONTEND_URL ?? "http://localhost:5173",
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"]
 })
@@ -150,7 +150,7 @@ const start = async (): Promise<void> => {
 
         await app.listen({
             port: 3000,
-            host: "127.0.0.1",
+            host: "0.0.0.0",
         })
     } catch (error) {
         app.log.error(error)
