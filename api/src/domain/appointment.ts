@@ -20,6 +20,7 @@ export interface AppointmentProps {
     createdAt: string
     diagnosis?: string | undefined
     repairStatus?: RepairStatus
+    returnedAt?: string | undefined
 }
 
 export class Appointment {
@@ -33,6 +34,7 @@ export class Appointment {
     createdAt: string
     diagnosis: string | undefined
     repairStatus: RepairStatus
+    returnedAt: string | undefined
 
     constructor({
         id,
@@ -44,7 +46,8 @@ export class Appointment {
         status,
         createdAt,
         diagnosis,
-        repairStatus
+        repairStatus,
+        returnedAt
     }: AppointmentProps) {
         this.id = id
         this.clientId = clientId
@@ -56,5 +59,6 @@ export class Appointment {
         this.createdAt = createdAt
         this.diagnosis = diagnosis
         this.repairStatus = repairStatus ?? "PENDING"
+        this.returnedAt = returnedAt
     }
 }

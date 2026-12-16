@@ -201,4 +201,34 @@ export class AppointmentController {
         }
     }
 
+    async returnBike(
+        request: FastifyRequest<{
+            Params: { id: string }
+        }>,
+        reply: FastifyReply
+    ): Promise<void> {
+        try {
+            const user = request.user
+
+            if (!user) {
+                reply.status(401).send({
+                    message: "Authentification requise."
+                })
+                return
+            }
+
+            const appointment = await this.appointmentService.returnBike(
+                request.params.id,
+                user.id
+            )
+
+            reply.status(200).send(appointment)
+        } catch (error) {
+            const message = error instanceof Error
+                ? error.message
+                : "Impossible d'enregistrer la restitution du vélo."
+
+            reply.status(400).send({ message })
+        }
+    }
 }

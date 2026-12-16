@@ -122,4 +122,26 @@ export async function appointmentRoutes(
         },
         controller.updateRepairStatus.bind(controller)
     )
+
+    app.patch<{
+        Params: { id: string }
+    }>(
+        "/appointments/:id/return",
+        {
+            preHandler: [
+                authenticate,
+                authorizeRoles("MECHANIC")
+            ],
+            schema: {
+                params: {
+                    type: "object",
+                    required: ["id"],
+                    properties: {
+                        id: { type: "string", minLength: 1 }
+                    }
+                }
+            }
+        },
+        controller.returnBike.bind(controller)
+    )
 }
