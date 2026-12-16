@@ -17,6 +17,43 @@ export async function quoteRoutes(
         },
         controller.findMine.bind(controller)
     )
+    app.patch<{
+        Params: {
+            id: string
+        }
+        Body: {
+            status: "ACCEPTED" | "REFUSED"
+        }
+    }>(
+        "/quotes/:id/respond",
+        {
+            preHandler: [
+                authenticate,
+                authorizeRoles("CLIENT")
+            ],
+            schema: {
+                params: {
+                    type: "object",
+                    required: ["id"],
+                    properties: {
+                        id: { type: "string", minLength: 1 }
+                    }
+                },
+                body: {
+                    type: "object",
+                    required: ["status"],
+                    properties: {
+                        status: {
+                            type: "string",
+                            enum: ["ACCEPTED", "REFUSED"]
+                        }
+                    },
+                    additionalProperties: false
+                }
+            }
+        },
+        controller.respond.bind(controller)
+    )
     app.post<{
         Body: {
             appointmentId: string

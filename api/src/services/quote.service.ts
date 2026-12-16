@@ -36,6 +36,36 @@ export class QuoteService {
         )
     }
 
+    async respondToQuote(
+        quoteId: string,
+        clientId: string,
+        status: "ACCEPTED" | "REFUSED"
+    ): Promise<Quote> {
+        const quote = await this.quoteRepository.findById(quoteId)
+
+        if (!quote) {
+            throw new Error("Devis introuvable.")
+        }
+
+        const appointment = await this.appointmentService.findById(
+            quote.appointmentId
+        )
+
+        if (!appointment || appointment.clientId !== clientId) {
+            throw new Error("Vous n'êtes pas autorisé à modifier ce devis.")
+        }
+
+        if (quote.status !== "PENDING") {
+            throw new Error("Ce devis a déjà reçu une réponse.")
+        }
+
+        quote.status = status
+
+        await this.quoteRepository.update(quote)
+
+        return quote
+    }
+
     async create(data: CreateQuoteData): Promise<Quote> {
         const appointment = await this.appointmentService.findById(
             data.appointmentId
