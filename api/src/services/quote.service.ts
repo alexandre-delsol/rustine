@@ -112,4 +112,22 @@ export class QuoteService {
 
         return quote
     }
+    
+    async findByMechanicId(mechanicId: string): Promise<Quote[]> {
+    const [quotes, appointments] = await Promise.all([
+        this.quoteRepository.findAll(),
+        this.appointmentService.findAll()
+    ])
+
+    const mechanicAppointmentIds = new Set(
+        appointments
+            .filter(appointment => appointment.mechanicId === mechanicId)
+            .map(appointment => appointment.id)
+    )
+
+    return quotes.filter(quote =>
+        mechanicAppointmentIds.has(quote.appointmentId)
+    )
 }
+}
+

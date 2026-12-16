@@ -89,4 +89,15 @@ export async function quoteRoutes(
         },
         controller.create.bind(controller)
     )
+
+    app.get(
+        "/quotes/mechanic",
+        {
+            preHandler: [
+                authenticate,
+                authorizeRoles("MECHANIC")
+            ]
+        },
+        controller.findMineAsMechanic.bind(controller)
+    )
 }

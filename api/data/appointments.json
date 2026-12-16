@@ -20,7 +20,8 @@
     "endAt": "2026-12-22T09:30:00.000Z",
     "status": "PENDING",
     "createdAt": "2026-12-15T21:28:07.617Z",
-    "repairStatus": "PENDING"
+    "diagnosis": "aze",
+    "repairStatus": "IN_PROGRESS"
   },
   {
     "id": "94e07bec-fd3f-4e35-b3f6-c3d487bab89f",
@@ -31,6 +32,75 @@
     "endAt": "2026-12-22T09:30:00.000Z",
     "status": "PENDING",
     "createdAt": "2026-12-15T21:30:56.086Z",
+    "diagnosis": "diag client3@rustine.fr",
+    "repairStatus": "PENDING"
+  },
+  {
+    "id": "bd9d84f5-690b-4ccb-8e29-e4fac2a63eba",
+    "clientId": "abe69f96-18ef-4e96-a36e-5225a3237074",
+    "serviceId": "full-service",
+    "mechanicId": "90576354-ccdd-41d7-a02c-7e887c736a20",
+    "startAt": "2026-12-17T12:34:00.000Z",
+    "endAt": "2026-12-17T14:34:00.000Z",
+    "status": "PENDING",
+    "createdAt": "2026-12-16T12:34:44.200Z",
+    "diagnosis": "Lorem ipsum",
+    "repairStatus": "PENDING"
+  },
+  {
+    "id": "843cf04d-3a60-40e3-8dff-77a417c270e6",
+    "clientId": "abe69f96-18ef-4e96-a36e-5225a3237074",
+    "serviceId": "inner-tube-replacement",
+    "mechanicId": "90576354-ccdd-41d7-a02c-7e887c736a20",
+    "startAt": "2026-12-18T12:35:00.000Z",
+    "endAt": "2026-12-18T13:05:00.000Z",
+    "status": "PENDING",
+    "createdAt": "2026-12-16T12:35:24.277Z",
+    "diagnosis": "Lorem ipsum ?",
+    "repairStatus": "PENDING"
+  },
+  {
+    "id": "329fb66e-ad7f-4d7c-aff4-9eeb0b782185",
+    "clientId": "abe69f96-18ef-4e96-a36e-5225a3237074",
+    "serviceId": "brake-adjustment",
+    "mechanicId": "90576354-ccdd-41d7-a02c-7e887c736a20",
+    "startAt": "2026-12-19T12:36:00.000Z",
+    "endAt": "2026-12-19T13:06:00.000Z",
+    "status": "PENDING",
+    "createdAt": "2026-12-16T12:36:06.453Z",
+    "repairStatus": "PENDING"
+  },
+  {
+    "id": "3d41d12e-1869-49e0-b7dc-f7a6fcbee338",
+    "clientId": "abe69f96-18ef-4e96-a36e-5225a3237074",
+    "serviceId": "inner-tube-replacement",
+    "mechanicId": "90576354-ccdd-41d7-a02c-7e887c736a20",
+    "startAt": "2026-12-24T12:38:00.000Z",
+    "endAt": "2026-12-24T13:08:00.000Z",
+    "status": "PENDING",
+    "createdAt": "2026-12-16T12:38:51.765Z",
+    "repairStatus": "PENDING"
+  },
+  {
+    "id": "7f7cc7e7-6287-48fe-a58e-a9eec4440f9f",
+    "clientId": "abe69f96-18ef-4e96-a36e-5225a3237074",
+    "serviceId": "full-service",
+    "mechanicId": "90576354-ccdd-41d7-a02c-7e887c736a20",
+    "startAt": "2026-12-25T12:40:00.000Z",
+    "endAt": "2026-12-25T14:40:00.000Z",
+    "status": "PENDING",
+    "createdAt": "2026-12-16T12:40:11.813Z",
+    "repairStatus": "PENDING"
+  },
+  {
+    "id": "a014df5d-e798-4863-ae67-97e3b56fbb7e",
+    "clientId": "abe69f96-18ef-4e96-a36e-5225a3237074",
+    "serviceId": "full-service",
+    "mechanicId": "90576354-ccdd-41d7-a02c-7e887c736a20",
+    "startAt": "2026-12-30T12:57:00.000Z",
+    "endAt": "2026-12-30T14:57:00.000Z",
+    "status": "PENDING",
+    "createdAt": "2026-12-16T12:57:23.484Z",
     "repairStatus": "PENDING"
   }
 ]
