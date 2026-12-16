@@ -19,7 +19,7 @@ export interface AppointmentProps {
     status: AppointmentStatus
     createdAt: string
     diagnosis?: string | undefined
-    repairStatus?: RepairStatus
+    repairStatus?: RepairStatus | undefined
     returnedAt?: string | undefined
 }
 
