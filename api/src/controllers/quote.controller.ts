@@ -7,6 +7,14 @@ interface CreateQuoteBody {
     amount: number
 }
 
+interface RespondQuoteParams {
+    id: string
+}
+
+interface RespondQuoteBody {
+    status: "ACCEPTED" | "REFUSED"
+}
+
 export class QuoteController {
     constructor(
         private readonly quoteService: QuoteService
@@ -64,6 +72,39 @@ export class QuoteController {
                 : "Impossible de récupérer vos devis."
 
             reply.status(500).send({ message })
+        }
+    }
+
+    async respond(
+        request: FastifyRequest<{
+            Params: RespondQuoteParams
+            Body: RespondQuoteBody
+        }>,
+        reply: FastifyReply
+    ): Promise<void> {
+        try {
+            const user = request.user
+
+            if (!user) {
+                reply.status(401).send({
+                    message: "Authentification requise."
+                })
+                return
+            }
+
+            const quote = await this.quoteService.respondToQuote(
+                request.params.id,
+                user.id,
+                request.body.status
+            )
+
+            reply.status(200).send(quote)
+        } catch (error) {
+            const message = error instanceof Error
+                ? error.message
+                : "Impossible de répondre au devis."
+
+            reply.status(400).send({ message })
         }
     }
 }
