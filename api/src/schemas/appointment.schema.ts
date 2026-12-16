@@ -7,6 +7,12 @@ export const appointmentStatusSchema = z.enum([
     "COMPLETED"
 ])
 
+export const repairStatusSchema = z.enum([
+    "PENDING",
+    "IN_PROGRESS",
+    "COMPLETED"
+])
+
 export const appointmentSchema = z.object({
     id: z.string().min(1),
     clientId: z.string().min(1),
@@ -16,7 +22,9 @@ export const appointmentSchema = z.object({
     endAt: z.iso.datetime(),
     status: appointmentStatusSchema,
     createdAt: z.iso.datetime(),
-    diagnosis: z.string().optional()
+    diagnosis: z.string().optional(),
+    repairStatus: repairStatusSchema.optional(),
+    returnedAt: z.iso.datetime().optional()
 })
 
 export const appointmentsSchema = z.array(appointmentSchema)

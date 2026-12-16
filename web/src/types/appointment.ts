@@ -14,4 +14,11 @@ export interface Appointment {
     endAt: string
     status: AppointmentStatus
     createdAt: string
+    repairStatus?: RepairStatus
+    returnedAt?: string
 }
+
+export type RepairStatus =
+    | "PENDING"
+    | "IN_PROGRESS"
+    | "COMPLETED"

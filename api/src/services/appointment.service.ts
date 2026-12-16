@@ -49,6 +49,40 @@ export class AppointmentService {
         return appointment
     }
 
+
+    async updateRepairStatus(
+        appointmentId: string,
+        mechanicId: string,
+        repairStatus: "IN_PROGRESS" | "COMPLETED"
+    ): Promise<Appointment> {
+        const appointment = await this.appointmentRepository.findById(
+            appointmentId
+        )
+
+        if (!appointment) {
+            throw new Error("Rendez-vous introuvable.")
+        }
+
+        if (appointment.mechanicId !== mechanicId) {
+            throw new Error("Vous n'êtes pas affecté à ce rendez-vous.")
+        }
+
+        if (!appointment.diagnosis) {
+            throw new Error("Un diagnostic est nécessaire avant la réparation.")
+        }
+
+        if (appointment.repairStatus === "COMPLETED") {
+            throw new Error("Cette réparation est déjà terminée.")
+        }
+
+        appointment.repairStatus = repairStatus
+
+        await this.appointmentRepository.update(appointment)
+
+        return appointment
+    }
+
+
     async create(
         appointmentData: CreateAppointmentData
     ): Promise<Appointment> {
@@ -158,6 +192,37 @@ export class AppointmentService {
         return appointment
     }
 
+    async returnBike(
+        appointmentId: string,
+        mechanicId: string
+    ): Promise<Appointment> {
+        const appointment = await this.appointmentRepository.findById(
+            appointmentId
+        )
+
+        if (!appointment) {
+            throw new Error("Rendez-vous introuvable.")
+        }
+
+        if (appointment.mechanicId !== mechanicId) {
+            throw new Error("Vous n'êtes pas affecté à ce rendez-vous.")
+        }
+
+        if (appointment.repairStatus !== "COMPLETED") {
+            throw new Error("La réparation doit être terminée avant la restitution.")
+        }
+
+        if (appointment.returnedAt) {
+            throw new Error("Ce vélo a déjà été restitué.")
+        }
+
+        appointment.returnedAt = new Date().toISOString()
+
+        await this.appointmentRepository.update(appointment)
+
+        return appointment
+    }
+
     private hasOverlap(
         firstStart: string,
         firstEnd: string,
@@ -169,4 +234,6 @@ export class AppointmentService {
             new Date(firstEnd).getTime() > new Date(secondStart).getTime()
         )
     }
+
+
 }

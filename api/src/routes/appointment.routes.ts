@@ -88,4 +88,60 @@ export async function appointmentRoutes(
         },
         controller.addDiagnosis.bind(controller)
     )
+
+    app.patch<{
+        Params: { id: string }
+        Body: { repairStatus: "IN_PROGRESS" | "COMPLETED" }
+    }>(
+        "/appointments/:id/repair-status",
+        {
+            preHandler: [
+                authenticate,
+                authorizeRoles("MECHANIC")
+            ],
+            schema: {
+                params: {
+                    type: "object",
+                    required: ["id"],
+                    properties: {
+                        id: { type: "string", minLength: 1 }
+                    }
+                },
+                body: {
+                    type: "object",
+                    required: ["repairStatus"],
+                    properties: {
+                        repairStatus: {
+                            type: "string",
+                            enum: ["IN_PROGRESS", "COMPLETED"]
+                        }
+                    },
+                    additionalProperties: false
+                }
+            }
+        },
+        controller.updateRepairStatus.bind(controller)
+    )
+
+    app.patch<{
+        Params: { id: string }
+    }>(
+        "/appointments/:id/return",
+        {
+            preHandler: [
+                authenticate,
+                authorizeRoles("MECHANIC")
+            ],
+            schema: {
+                params: {
+                    type: "object",
+                    required: ["id"],
+                    properties: {
+                        id: { type: "string", minLength: 1 }
+                    }
+                }
+            }
+        },
+        controller.returnBike.bind(controller)
+    )
 }
