@@ -44,7 +44,7 @@ export class AppointmentService {
 
         appointment.diagnosis = diagnosis.trim()
 
-        await this.appointmentRepository.save(appointment)
+        await this.appointmentRepository.update(appointment)
 
         return appointment
     }

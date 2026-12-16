@@ -15,7 +15,8 @@ export const appointmentSchema = z.object({
     startAt: z.iso.datetime(),
     endAt: z.iso.datetime(),
     status: appointmentStatusSchema,
-    createdAt: z.iso.datetime()
+    createdAt: z.iso.datetime(),
+    diagnosis: z.string().optional()
 })
 
 export const appointmentsSchema = z.array(appointmentSchema)

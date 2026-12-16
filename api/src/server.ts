@@ -37,6 +37,11 @@ import { availabilityRoutes } from "./routes/availability.routes.js"
 import { AppointmentService } from "./services/appointment.service.js"
 import { AppointmentController } from "./controllers/appointment.controller.js"
 import { appointmentRoutes } from "./routes/appointment.routes.js"
+
+import { JsonQuoteRepository } from "./repositories/json-quote.repository.js"
+import { QuoteService } from "./services/quote.service.js"
+import { QuoteController } from "./controllers/quote.controller.js"
+import { quoteRoutes } from "./routes/quote.routes.js"
 const app = Fastify({
     logger: true,
 })
@@ -72,6 +77,15 @@ const appointmentService = new AppointmentService(
     userService
 )
 
+const quoteRepository = new JsonQuoteRepository()
+
+const quoteService = new QuoteService(
+    quoteRepository,
+    appointmentService
+)
+
+const quoteController = new QuoteController(quoteService)
+
 const appointmentController = new AppointmentController(
     appointmentService,
     userService
@@ -87,7 +101,7 @@ const availabilityController = new AvailabilityController(
 )
 await app.register(cors, {
     origin: "http://localhost:5173",
-    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"]
 })
 
@@ -120,6 +134,10 @@ app.register(async (instance) => {
 
 app.register(async (instance) => {
     await partRoutes(instance, partController)
+})
+
+app.register(async (instance) => {
+    await quoteRoutes(instance, quoteController)
 })
 
 app.register(protectedRoutes)
