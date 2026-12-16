@@ -9,6 +9,9 @@ interface CreateAppointmentBody {
 interface AddDiagnosisBody {
     diagnosis: string
 }
+interface UpdateRepairStatusBody {
+    repairStatus: "IN_PROGRESS" | "COMPLETED"
+}
 export class AppointmentController {
     constructor(
         private readonly appointmentService: AppointmentService,
@@ -163,4 +166,39 @@ export class AppointmentController {
             reply.status(400).send({ message })
         }
     }
+
+
+    async updateRepairStatus(
+        request: FastifyRequest<{
+            Params: { id: string }
+            Body: UpdateRepairStatusBody
+        }>,
+        reply: FastifyReply
+    ): Promise<void> {
+        try {
+            const user = request.user
+
+            if (!user) {
+                reply.status(401).send({
+                    message: "Authentification requise."
+                })
+                return
+            }
+
+            const appointment = await this.appointmentService.updateRepairStatus(
+                request.params.id,
+                user.id,
+                request.body.repairStatus
+            )
+
+            reply.status(200).send(appointment)
+        } catch (error) {
+            const message = error instanceof Error
+                ? error.message
+                : "Impossible de mettre à jour le statut de réparation."
+
+            reply.status(400).send({ message })
+        }
+    }
+
 }

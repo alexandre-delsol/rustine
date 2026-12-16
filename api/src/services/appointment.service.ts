@@ -49,6 +49,40 @@ export class AppointmentService {
         return appointment
     }
 
+
+    async updateRepairStatus(
+        appointmentId: string,
+        mechanicId: string,
+        repairStatus: "IN_PROGRESS" | "COMPLETED"
+    ): Promise<Appointment> {
+        const appointment = await this.appointmentRepository.findById(
+            appointmentId
+        )
+
+        if (!appointment) {
+            throw new Error("Rendez-vous introuvable.")
+        }
+
+        if (appointment.mechanicId !== mechanicId) {
+            throw new Error("Vous n'êtes pas affecté à ce rendez-vous.")
+        }
+
+        if (!appointment.diagnosis) {
+            throw new Error("Un diagnostic est nécessaire avant la réparation.")
+        }
+
+        if (appointment.repairStatus === "COMPLETED") {
+            throw new Error("Cette réparation est déjà terminée.")
+        }
+
+        appointment.repairStatus = repairStatus
+
+        await this.appointmentRepository.update(appointment)
+
+        return appointment
+    }
+
+
     async create(
         appointmentData: CreateAppointmentData
     ): Promise<Appointment> {
