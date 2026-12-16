@@ -1,0 +1,30 @@
+services:
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: rustine-api
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./api/.env
+    environment:
+      NODE_ENV: production
+      FRONTEND_URL: http://localhost:8080
+    volumes:
+      - rustine-data:/app/data
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    container_name: rustine-web
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  rustine-data:
