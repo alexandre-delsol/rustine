@@ -42,7 +42,7 @@ export async function appointmentRoutes(
         },
         controller.findAll.bind(controller)
     )
-    
+
     app.get(
         "/appointments/me",
         {
@@ -52,5 +52,40 @@ export async function appointmentRoutes(
             ]
         },
         controller.findMine.bind(controller)
+    )
+
+    app.patch<{
+        Params: { id: string }
+        Body: { diagnosis: string }
+    }>(
+        "/appointments/:id/diagnosis",
+        {
+            preHandler: [
+                authenticate,
+                authorizeRoles("MECHANIC")
+            ],
+            schema: {
+                params: {
+                    type: "object",
+                    required: ["id"],
+                    properties: {
+                        id: { type: "string", minLength: 1 }
+                    }
+                },
+                body: {
+                    type: "object",
+                    required: ["diagnosis"],
+                    properties: {
+                        diagnosis: {
+                            type: "string",
+                            minLength: 1,
+                            maxLength: 2000
+                        }
+                    },
+                    additionalProperties: false
+                }
+            }
+        },
+        controller.addDiagnosis.bind(controller)
     )
 }
