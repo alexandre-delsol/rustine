@@ -21,6 +21,34 @@ export class AppointmentService {
         return this.appointmentRepository.findById(id)
     }
 
+    async addDiagnosis(
+        appointmentId: string,
+        mechanicId: string,
+        diagnosis: string
+    ): Promise<Appointment> {
+        const appointment = await this.appointmentRepository.findById(
+            appointmentId
+        )
+
+        if (!appointment) {
+            throw new Error("Rendez-vous introuvable.")
+        }
+
+        if (appointment.mechanicId !== mechanicId) {
+            throw new Error("Vous n'êtes pas affecté à ce rendez-vous.")
+        }
+
+        if (!diagnosis.trim()) {
+            throw new Error("Le diagnostic est obligatoire.")
+        }
+
+        appointment.diagnosis = diagnosis.trim()
+
+        await this.appointmentRepository.save(appointment)
+
+        return appointment
+    }
+
     async create(
         appointmentData: CreateAppointmentData
     ): Promise<Appointment> {

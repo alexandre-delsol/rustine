@@ -28,5 +28,16 @@
     "endAt": "2026-12-22T09:30:00.000Z",
     "status": "PENDING",
     "createdAt": "2026-12-15T21:30:56.086Z"
+  },
+  {
+    "id": "b845805c-e28a-4581-949d-7a6e4c78e05c",
+    "clientId": "abe69f96-18ef-4e96-a36e-5225a3237074",
+    "serviceId": "brake-adjustment",
+    "mechanicId": "90576354-ccdd-41d7-a02c-7e887c736a20",
+    "startAt": "2026-12-22T09:00:00.000Z",
+    "endAt": "2026-12-22T09:30:00.000Z",
+    "status": "PENDING",
+    "createdAt": "2026-12-15T20:32:10.193Z",
+    "diagnosis": "Usure importante des plaquettes de frein. Remplacement nécessaire."
   }
 ]

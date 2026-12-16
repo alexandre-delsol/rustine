@@ -6,7 +6,9 @@ interface CreateAppointmentBody {
     serviceId: string
     startAt: string
 }
-
+interface AddDiagnosisBody {
+    diagnosis: string
+}
 export class AppointmentController {
     constructor(
         private readonly appointmentService: AppointmentService,
@@ -126,6 +128,39 @@ export class AppointmentController {
                 : "Unable to retrieve mechanic appointments"
 
             reply.status(500).send({ message })
+        }
+    }
+
+    async addDiagnosis(
+        request: FastifyRequest<{
+            Params: { id: string }
+            Body: AddDiagnosisBody
+        }>,
+        reply: FastifyReply
+    ): Promise<void> {
+        try {
+            const user = request.user
+
+            if (!user) {
+                reply.status(401).send({
+                    message: "Authentification requise."
+                })
+                return
+            }
+
+            const appointment = await this.appointmentService.addDiagnosis(
+                request.params.id,
+                user.id,
+                request.body.diagnosis
+            )
+
+            reply.status(200).send(appointment)
+        } catch (error) {
+            const message = error instanceof Error
+                ? error.message
+                : "Impossible d'enregistrer le diagnostic."
+
+            reply.status(400).send({ message })
         }
     }
 }
