@@ -36,3 +36,45 @@ export async function respondToQuote(
 
     return response.json() as Promise<Quote>
 }
+
+export async function createQuote(
+    appointmentId: string,
+    description: string,
+    amount: number,
+    token: string
+): Promise<Quote> {
+    const response = await fetch(`${API_URL}/quotes`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({
+            appointmentId,
+            description,
+            amount
+        })
+    })
+
+    const data = await response.json()
+
+    if (!response.ok) {
+        throw new Error(data.message ?? "Impossible de créer le devis.")
+    }
+
+    return data as Quote
+}
+
+export async function getMyMechanicQuotes(token: string): Promise<Quote[]> {
+    const response = await fetch(`${API_URL}/quotes/mechanic`, {
+        headers: {
+            Authorization: `Bearer ${token}`
+        }
+    })
+
+    if (!response.ok) {
+        throw new Error("Impossible de récupérer les devis du mécanicien.")
+    }
+
+    return response.json() as Promise<Quote[]>
+}

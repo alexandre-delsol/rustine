@@ -16,6 +16,7 @@ export interface Appointment {
     createdAt: string
     repairStatus?: RepairStatus
     returnedAt?: string
+    diagnosis?: string
 }
 
 export type RepairStatus =

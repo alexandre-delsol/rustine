@@ -6,5 +6,37 @@
     "amount": 35,
     "status": "ACCEPTED",
     "createdAt": "2026-12-16T08:01:43.123Z"
+  },
+  {
+    "id": "1c2f5f06-32fa-4255-b914-516156ddcf5e",
+    "appointmentId": "6edafe46-ab40-426a-8b2f-5d53c1ef9d01",
+    "description": "lorem ipsum",
+    "amount": 30,
+    "status": "ACCEPTED",
+    "createdAt": "2026-12-16T12:16:11.745Z"
+  },
+  {
+    "id": "c3e059ed-9df2-4372-ad7f-95b729e5b716",
+    "appointmentId": "94e07bec-fd3f-4e35-b3f6-c3d487bab89f",
+    "description": "devis client3@rustine.fr",
+    "amount": 60,
+    "status": "REFUSED",
+    "createdAt": "2026-12-16T12:18:24.065Z"
+  },
+  {
+    "id": "f66d7a87-e325-4d1f-92b7-d594093e1524",
+    "appointmentId": "bd9d84f5-690b-4ccb-8e29-e4fac2a63eba",
+    "description": "J'ai la roue a changer",
+    "amount": 30,
+    "status": "ACCEPTED",
+    "createdAt": "2026-12-16T12:51:12.542Z"
+  },
+  {
+    "id": "774431fa-515a-4183-b661-9173514ca332",
+    "appointmentId": "843cf04d-3a60-40e3-8dff-77a417c270e6",
+    "description": "Lorem ipsum Lorem ipsum",
+    "amount": 20,
+    "status": "REFUSED",
+    "createdAt": "2026-12-16T12:57:51.146Z"
   }
 ]
