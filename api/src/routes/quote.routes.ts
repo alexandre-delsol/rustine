@@ -7,6 +7,16 @@ export async function quoteRoutes(
     app: FastifyInstance,
     controller: QuoteController
 ): Promise<void> {
+    app.get(
+        "/quotes/me",
+        {
+            preHandler: [
+                authenticate,
+                authorizeRoles("CLIENT")
+            ]
+        },
+        controller.findMine.bind(controller)
+    )
     app.post<{
         Body: {
             appointmentId: string
