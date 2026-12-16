@@ -13,7 +13,7 @@ export interface AppointmentProps {
     endAt: string
     status: AppointmentStatus
     createdAt: string
-    diagnosis?: string
+    diagnosis?: string | undefined
 }
 
 export class Appointment {
