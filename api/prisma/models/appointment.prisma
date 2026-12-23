@@ -1,0 +1,35 @@
+// use prisma-8
+
+model Appointment {
+  id        Uuid   @id @onCreate(uuid())
+  startAt   DateTime
+  endAt     DateTime
+  status    String   @default("PENDING")
+  createdAt DateTime @default(now()) @onCreate(now())
+
+  diagnosis    String?
+  repairStatus RepairStatus @default(PENDING)
+  returnedAt   DateTime?
+
+  clientId String
+  client   User @relation(
+    "ClientAppointments",
+    fields: [clientId],
+    references: [id]
+  )
+
+  mechanicId String?
+  mechanic   User? @relation(
+    "MechanicAppointments",
+    fields: [mechanicId],
+    references: [id]
+  )
+
+  serviceId String
+  service   Service @relation(
+    fields: [serviceId],
+    references: [id]
+  )
+
+  quote Quote?
+}

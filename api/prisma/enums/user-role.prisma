@@ -1,0 +1,7 @@
+// use prisma-8
+
+enum UserRole {
+  CLIENT
+  MECHANIC
+  MANAGER
+}

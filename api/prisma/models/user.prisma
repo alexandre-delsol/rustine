@@ -1,0 +1,11 @@
+// use prisma-8
+
+model User {
+  id           Uuid   @id @onCreate(uuid())
+  email        String   @unique
+  passwordHash String
+  role         UserRole
+
+  clientAppointments   Appointment[] @relation("ClientAppointments")
+  mechanicAppointments Appointment[] @relation("MechanicAppointments")
+}
