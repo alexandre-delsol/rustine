@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'2fdb98a45634fc50767fdbe5a815288e89cec3c5018e7b7c5632c8f7a3515940'>;
+  StorageHashBase<'f9f3e69ed51b4fd0dbf68659ad0402a75d0de0e036b907afb4f3dccd443c6478'>;
 export type ExecutionHash =
   ExecutionHashBase<'ef0b8509bf44f642e81b8b186015f97d636c4d130cf2653f001cdb7f0e49f6e2'>;
 export type ProfileHash =
@@ -457,8 +457,8 @@ type ContractBase = Omit<
             readonly Appointment: {
               columns: {
                 readonly clientId: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
                   readonly nullable: false;
                   readonly many: false;
                 };
@@ -490,8 +490,8 @@ type ContractBase = Omit<
                   readonly many: false;
                 };
                 readonly mechanicId: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
                   readonly nullable: true;
                   readonly many: false;
                 };
@@ -650,8 +650,8 @@ type ContractBase = Omit<
                   readonly many: false;
                 };
                 readonly appointmentId: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
+                  readonly dataType: 'pg/uuid';
+                  readonly codecId: 'pg/uuid@1';
                   readonly nullable: false;
                   readonly many: false;
                 };
@@ -826,7 +826,7 @@ type ContractBase = Omit<
             readonly fields: {
               readonly clientId: {
                 readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
               };
               readonly createdAt: {
                 readonly nullable: false;
@@ -854,7 +854,7 @@ type ContractBase = Omit<
               };
               readonly mechanicId: {
                 readonly nullable: true;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
               };
               readonly repairStatus: {
                 readonly nullable: false;
@@ -996,7 +996,7 @@ type ContractBase = Omit<
               };
               readonly appointmentId: {
                 readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/uuid@1' };
               };
               readonly createdAt: {
                 readonly nullable: false;
