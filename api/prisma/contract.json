@@ -87,7 +87,7 @@
               "clientId": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/text@1",
+                  "codecId": "pg/uuid@1",
                   "kind": "scalar"
                 }
               },
@@ -128,7 +128,7 @@
               "mechanicId": {
                 "nullable": true,
                 "type": {
-                  "codecId": "pg/text@1",
+                  "codecId": "pg/uuid@1",
                   "kind": "scalar"
                 }
               },
@@ -369,7 +369,7 @@
               "appointmentId": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/text@1",
+                  "codecId": "pg/uuid@1",
                   "kind": "scalar"
                 }
               },
@@ -648,8 +648,8 @@
               ],
               "columns": {
                 "clientId": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
                   "nullable": false
                 },
                 "createdAt": {
@@ -683,8 +683,8 @@
                   "nullable": false
                 },
                 "mechanicId": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
                   "nullable": true
                 },
                 "repairStatus": {
@@ -882,8 +882,8 @@
                   "nullable": false
                 },
                 "appointmentId": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
+                  "codecId": "pg/uuid@1",
+                  "dataType": "pg/uuid",
                   "nullable": false
                 },
                 "createdAt": {
@@ -1090,7 +1090,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "2fdb98a45634fc50767fdbe5a815288e89cec3c5018e7b7c5632c8f7a3515940"
+    "storageHash": "f9f3e69ed51b4fd0dbf68659ad0402a75d0de0e036b907afb4f3dccd443c6478"
   },
   "execution": {
     "executionHash": "ef0b8509bf44f642e81b8b186015f97d636c4d130cf2653f001cdb7f0e49f6e2",

@@ -11,14 +11,14 @@ model Appointment {
   repairStatus RepairStatus @default(PENDING)
   returnedAt   DateTime?
 
-  clientId String
+  clientId Uuid
   client   User @relation(
     "ClientAppointments",
     fields: [clientId],
     references: [id]
   )
 
-  mechanicId String?
+  mechanicId Uuid?
   mechanic   User? @relation(
     "MechanicAppointments",
     fields: [mechanicId],
