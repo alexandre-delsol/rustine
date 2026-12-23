@@ -1,0 +1,12 @@
+// use prisma-8
+
+model Service {
+  id          String  @id
+  name        String
+  description String
+  duration    Int
+  price       Float
+  isActive    Boolean @default(true)
+
+  appointments Appointment[]
+}

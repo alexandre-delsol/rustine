@@ -1,0 +1,7 @@
+// use prisma-8
+
+enum QuoteStatus {
+  PENDING
+  ACCEPTED
+  REFUSED
+}
