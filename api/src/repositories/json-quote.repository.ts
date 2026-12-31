@@ -4,8 +4,14 @@ import { ZodError } from "zod"
 import { Quote } from "../domain/quote.js"
 import type { QuoteRepository } from "./quote.repository.js"
 import { quotesSchema } from "../schemas/quote.schema.js"
+import type { AppointmentRepository } from "./appointment.repository.js"
 
 export class JsonQuoteRepository implements QuoteRepository {
+
+    constructor(
+        private readonly appointmentRepository: AppointmentRepository
+    ) { }
+
     private readonly filePath = resolve(process.cwd(), "data/quotes.json")
 
     private async readQuotes(): Promise<Quote[]> {
@@ -45,6 +51,42 @@ export class JsonQuoteRepository implements QuoteRepository {
         return quotes.find(
             (quote) => quote.appointmentId === appointmentId
         ) ?? null
+    }
+
+    async findByClientId(clientId: string): Promise<Quote[]> {
+        const appointments = await this.appointmentRepository.findAll()
+
+        const clientAppointments = appointments.filter(
+            (appointment) => appointment.clientId === clientId
+        )
+
+        const appointmentIds = clientAppointments.map(
+            (appointment) => appointment.id
+        )
+
+        const quotes = await this.readQuotes()
+
+        return quotes.filter(
+            (quote) => appointmentIds.includes(quote.appointmentId)
+        )
+    }
+
+    async findByMechanicId(mechanicId: string): Promise<Quote[]> {
+        const appointments = await this.appointmentRepository.findAll()
+
+        const mechanicAppointments = appointments.filter(
+            (appointment) => appointment.mechanicId === mechanicId
+        )
+
+        const appointmentIds = mechanicAppointments.map(
+            (appointment) => appointment.id
+        )
+
+        const quotes = await this.readQuotes()
+
+        return quotes.filter(
+            (quote) => appointmentIds.includes(quote.appointmentId)
+        )
     }
 
     async save(quote: Quote): Promise<void> {
