@@ -57,6 +57,19 @@ export class JsonAppointmentRepository implements AppointmentRepository {
         ) ?? null
     }
 
+    async findOverlapping(
+        startAt: string,
+        endAt: string
+    ): Promise<Appointment[]> {
+        const appointments = await this.readAppointments()
+
+        return appointments.filter(
+            (appointment) =>
+                appointment.startAt < endAt &&
+                appointment.endAt > startAt
+        )
+    }
+
     async save(appointment: Appointment): Promise<void> {
         const appointments = await this.readAppointments()
 

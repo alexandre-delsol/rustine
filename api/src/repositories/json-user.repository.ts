@@ -49,6 +49,12 @@ export class JsonUserRepository implements UserRepository {
         return users.find((user) => user.id === id) ?? null
     }
 
+    async findByRole(role: User["role"]): Promise<User[]> {
+        const users = await this.readUsers()
+
+        return users.filter((user) => user.role === role)
+    }
+
     async save(user: User): Promise<void> {
         const users = await this.readUsers()
 

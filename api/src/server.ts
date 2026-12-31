@@ -80,7 +80,7 @@ const appointmentService = new AppointmentService(
     userService
 )
 
-const quoteRepository = new JsonQuoteRepository()
+const quoteRepository = new JsonQuoteRepository(appointmentRepository)
 
 const quoteService = new QuoteService(
     quoteRepository,
