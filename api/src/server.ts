@@ -42,6 +42,9 @@ import { JsonQuoteRepository } from "./repositories/json-quote.repository.js"
 import { QuoteService } from "./services/quote.service.js"
 import { QuoteController } from "./controllers/quote.controller.js"
 import { quoteRoutes } from "./routes/quote.routes.js"
+
+import { db } from "./infrastructure/database/db.js"
+
 const app = Fastify({
     logger: true,
 })
@@ -105,6 +108,11 @@ await app.register(cors, {
     allowedHeaders: ["Content-Type", "Authorization"]
 })
 
+app.addHook("onClose", async () => {
+    await db.close()
+    app.log.info("PostgreSQL connection closed")
+})
+
 app.register(async (instance) => {
     await availabilityRoutes(instance, availabilityController)
 })
@@ -144,18 +152,38 @@ app.register(protectedRoutes)
 
 const start = async (): Promise<void> => {
     try {
+        await db.connect()
+        app.log.info("PostgreSQL connection established")
+
         await initialUserService.initialize()
         await initialServiceService.initialize()
         await initialPartService.initialize()
 
-        await app.listen({
-            port: 3000,
-            host: "0.0.0.0",
-        })
+        await app.listen({ port: 3000, host: "0.0.0.0" })
     } catch (error) {
         app.log.error(error)
-        process.exit(1)
+        await app.close()
+        process.exitCode = 1
     }
 }
+
+const shutdown = async (signal: NodeJS.Signals): Promise<void> => {
+    app.log.info(`${signal} received, shutting down...`)
+
+    try {
+        await app.close()
+    } catch (error) {
+        app.log.error(error)
+        process.exitCode = 1
+    }
+}
+
+process.once("SIGINT", () => {
+    void shutdown("SIGINT")
+})
+
+process.once("SIGTERM", () => {
+    void shutdown("SIGTERM")
+})
 
 start()

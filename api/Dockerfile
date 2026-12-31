@@ -9,6 +9,7 @@ RUN npm ci
 
 COPY tsconfig.json ./
 COPY src ./src
+COPY prisma ./prisma
 
 RUN npm run build
 
@@ -29,4 +30,4 @@ COPY data ./data
 
 EXPOSE 3000
 
-CMD ["npm", "start"]
+CMD ["node", "dist/src/server.js"]
